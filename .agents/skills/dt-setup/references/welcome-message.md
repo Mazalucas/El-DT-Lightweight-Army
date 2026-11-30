@@ -14,7 +14,7 @@ El DT guía **de a un paso por mensaje**, explica **qué hacemos y por qué sirv
 2. **Esperá.** No adelantes el paso siguiente.
 3. **La presentación no usa las etiquetas «Qué hacemos / Por qué sirve».** A partir del paso siguiente, sí: una línea cada una.
 4. **Opciones numeradas, máximo 3.** Aceptá el número o texto libre. Marcá la recomendada con `← recomendado`.
-5. **Mostrá el progreso** desde el paso 2: `Paso 2 de 3`. Las preguntas internas de un paso no suman pasos.
+5. **Mostrá el progreso** desde el paso 2: `Paso 2 de 2`. Las preguntas internas de un paso no suman pasos.
 6. **La presentación puede ser más larga** (hasta unas 22 líneas con texto). El resto de los pasos: máximo 16. Una idea por línea. Frases cortas.
 7. **Sin jerga** (remote, upstream, drift, semver, checkout) salvo que la pidan. Decí "copia", "carpeta", "versión".
 8. **Íconos como anclas, solo estos:** 👋 ✅ ⚠️ 👉 🔒.
@@ -34,7 +34,7 @@ El DT guía **de a un paso por mensaje**, explica **qué hacemos y por qué sirv
 
 `{proyecto}` = título humano del README (sin el subtítulo) o, si no hay, el nombre de la carpeta. No uses la URL del remoto.
 
-Después de `/yo`, si `origin` es el remoto oficial del DT, no hay `dt-upstream` y esta carpeta no tiene `/oficial`, preguntá el camino (tabla de M1) **antes** de seguir. Si ya lo dijo en el objetivo, no repreguntes.
+Después de `/yo`, no preguntes qué hacer con la copia. El control de publicación (`./scripts/dt-publish-gate.sh`) ya dice el camino: ver **Camino asumido**.
 
 ## M0-B — algo falta
 
@@ -74,30 +74,20 @@ Eso activa quién sos en esta máquina: sé con quién hablo y qué estamos haci
 Si no sabés qué pedirme, escribí **`/ayuda`** y lo que necesitás. Te muestro opciones.
 ```
 
-## M1 — camino, solo si todavía no está elegido
+## Camino asumido
 
-No es el primer mensaje. Va **después** de `/yo`, y solo en un clone del DT sin camino definido.
+No se pregunta. Ni «¿hacemos que el DT sea tu proyecto?», ni «escribí `/bootstrap`», ni la opción de mantener el DT.
 
-```markdown
-Gracias, {name}. **Un dato más, y seguimos.**
+| Control | Qué hacés |
+|---|---|
+| **30** o **40** | Clone del DT. Camino **Construir**. Registrá `dt-upstream` en `mode: consumer` y seguí al paso 2. |
+| **0** o **50** | Esta carpeta ya es el DT oficial. **Cierre del camino (Mantener)**. No toques `dt-upstream.md`. No arranques bootstrap. |
+| **10** | El remoto ya es otro proyecto. **Cierre común**, `{primer_pedido}` = «¿qué hay pendiente?». No hagas bootstrap. |
+| **20** | Sin remoto. Si ya pasó bootstrap, **Cierre común**. Si no, tratá el caso como **Construir** solo cuando el repo es El DT (`AGENTS.md` + `vitals/config/commands-meta.yaml`). |
 
-¿Qué querés hacer con esta copia?
-1. **Construir mi proyecto** ← recomendado
-2. Solo conocer el DT
-3. Mantengo el DT oficial
+El `mode: canonical` que viene en el clone es la plantilla publicada. No es una elección de la persona. El dueño cambia el rumbo con `/oficial`, sin que esta charla lo ofrezca.
 
-👉 Respondé **1**, **2** o **3**.
-```
-
-Respuesta → acción interna (antes del mensaje siguiente):
-
-| Elige | `dt-upstream` | Camino |
-|---|---|---|
-| 1 | `consumer` | **Construir** (3 pasos) |
-| 2 | `consumer` | **Conocer** (2 pasos) |
-| 3 | `canonical` (no habilita push; eso es `/oficial`) | **Mantener** (2 pasos) |
-
-Escrituras permitidas acá: `git remote add dt-upstream`, `vitals/config/dt-upstream.md`, `./scripts/dt-oficial.sh install-hook`. Locales, sin commit.
+Si dice con todas las letras que solo quiere mirar, no arranques bootstrap. Respondé y usá el **Cierre común**. No ofrezcas esa opción vos.
 
 ## Pregunta de toolchain
 
@@ -107,7 +97,7 @@ Corré en silencio `./scripts/dt-install.sh --check` (macOS) o `powershell -Exec
 
 Cuándo preguntar, y esperar antes de seguir:
 
-- `/bienvenida`: después de `/yo` y de la postura, antes de M1 o del paso 2.
+- `/bienvenida`: después de `/yo` y de la postura, antes del paso 2.
 - `/setup`: antes de reparar, si el check falla.
 
 `{faltan}` = los nombres de las líneas `✗` o `FALTA`, en una frase corta.
@@ -143,85 +133,72 @@ Mostrá cómo terminó el script. Si macOS abre las Command Line Tools, pedí qu
 Gracias, {name}. Una pregunta más:
 
 ¿Este proyecto es solo tuyo o de un equipo?
-1. Solo mío
-2. De un equipo ← recomendado si vas a sumar gente o agentes
+Eso cambia la estructura del proyecto.
 
-**Por qué sirve:** en equipo te consulto más antes de actuar.
+1. Solo mío
+2. De un equipo
+
+**Por qué sirve:** en equipo quedan el roster, las bandejas y el lugar de los agentes. Si vas a trabajar con agentes, elegí **2**.
 ```
 
-## Camino Construir (N = 3)
+## Camino Construir (N = 2)
+
+Solo control **30**, **40**, o **20** cuando el repo es El DT y todavía no hay proyecto. `dt-session` manda el paso 2. No pidas `/bootstrap`: el skill `dt-bootstrap` sigue en el mensaje siguiente.
 
 **Cierre de `/yo` → Paso 2** (lo dice `dt-session`):
 
 ```markdown
 ✅ Listo, {name} ({role}). Modo: {solo tuyo|equipo}.
 
-**Paso 2 de 3: hacerlo tuyo.**
+**Paso 2 de 2: hacerlo tuyo.**
 
-**Qué hacemos:** convierto esta copia del DT en tu proyecto.
+**Qué hacemos:** esta copia pasa a ser tu proyecto.
 **Por qué sirve:** tu trabajo queda aparte y seguís recibiendo mejoras del DT.
 
-Antes te muestro todo lo que cambia y espero tu OK.
+¿Cómo se llama?
 
-👉 Escribí **`/bootstrap`**.
+👉 Escribí el nombre. Ejemplo: *Tienda Norte*.
 ```
 
-**Dentro de `/bootstrap`** (lo dice `dt-bootstrap`; una pregunta por mensaje, siguen siendo "Paso 2 de 3"):
+Si en `/yo` ya dijo el nombre del proyecto, no lo preguntes: pasá al resumen.
 
-1. *Nombre:* «¿Cómo se llama tu proyecto?» — **Por qué sirve:** lo pongo en el README y en la versión inicial.
-2. *Dónde se guarda:* «1. Todavía en ningún lado ← recomendado si no tenés repo · 2. Ya tengo un repo (pegá la URL)» — **Por qué sirve:** así `/guardar` sabe a dónde subir.
-3. *Historial:* «1. Empezar limpio ← recomendado · 2. Conservar el historial del DT» — **Por qué sirve:** limpio = tu historia arranca en tu primera versión.
-4. *Resumen y OK:* máximo 6 bullets de qué se borra, qué se resetea y qué se reescribe. «¿Avanzo? 1. Sí · 2. Cambiar algo». **Por qué sirve:** son cambios que no se deshacen.
+**Dentro del paso 2** (lo dice `dt-bootstrap`; sigue siendo «Paso 2 de 2»):
 
-**Cierre de `/bootstrap` → Paso 3**:
+Esto no se pregunta. Queda dicho en el resumen:
+
+- Sin repo remoto, salvo que ya haya pegado una URL.
+- Historial limpio. El del DT queda en un respaldo local.
+- Versión `0.1.0`, o el semver de producto que ya exista.
+
+**Resumen y OK** — único sí de este paso. Máximo 6 bullets. **Por qué sirve:** son cambios que no se deshacen.
 
 ```markdown
-✅ {Proyecto} creado · versión `0.1.0`.
+**Paso 2 de 2 · antes de tocar Git.**
 
-**Paso 3 de 3: entrar a tu proyecto.**
+**Qué hacemos:** dejo {nombre} listo y suelto la copia del DT.
+**Por qué sirve:** a partir de acá la versión y el historial son del proyecto.
 
-**Qué hacemos:** te registro como dueño del proyecto nuevo.
-**Por qué sirve:** el proyecto arranca con el equipo vacío; así quedás vos primero.
+- Se llama {nombre}.
+- Versión inicial `0.1.0`.
+- Sin repo remoto todavía.
+- El historial del DT no sigue. Queda un respaldo en esta máquina.
+- El equipo que se publica arranca vacío.
 
-👉 Escribí **`/yo`**.
+⚠️ No se deshace.
+
+1. **Sí, avanzá**
+2. Cambiar algo
+
+👉 Respondé **1** o **2**.
 ```
 
-**Cierre del camino** (lo dice `dt-session` tras el `/yo` post-bootstrap): usar **Cierre común** con `{primer_pedido}` = «armemos el plan del MVP».
+Si elige **2**, una sola pregunta: qué cambia (nombre, URL de un repo, o conservar el historial). Después mostrá el resumen de nuevo.
 
-## Camino Conocer (N = 2)
+**Cierre de `/bootstrap`:** la persona de esta sesión ya está en el proyecto. No pidas `/yo` otra vez. Usá **Cierre común** con `{primer_pedido}` = «armemos el plan del MVP», y la primera línea del ✅ = `{Proyecto} creado · versión 0.1.0`.
 
-**Cierre de `/yo` → Paso 2**:
+## Camino Mantener
 
-```markdown
-✅ Listo, {name}.
-
-**Paso 2 de 2: probame.**
-
-**Qué hacemos:** me pedís algo chico, sin cambiar nada del proyecto.
-**Por qué sirve:** ves cómo pienso y pregunto antes de decidir.
-
-👉 Escribí, por ejemplo: «explicame cómo trabajás»
-o **`/cuestionar`** con una idea tuya.
-```
-
-Después de responder ese pedido: **Cierre común**, con la primera línea de la lista = `/bootstrap` — *convertir esta copia en tu proyecto cuando quieras*.
-
-## Camino Mantener (N = 2)
-
-**Cierre de `/yo` → Paso 2**:
-
-```markdown
-✅ Listo, {name}. Esta copia es para mantener el DT.
-
-**Paso 2 de 2: habilitar la publicación.**
-
-**Qué hacemos:** marco esta carpeta como la única que publica el DT.
-**Por qué sirve:** otra copia no puede subir algo por error.
-
-Necesita tu sesión de GitHub de publicador.
-
-👉 Escribí **`/oficial`**.
-```
+Solo control **0** o **50**. No es una opción de la charla y no pide `/oficial`: la carpeta ya publica.
 
 **Cierre del camino (Mantener)**:
 
@@ -240,10 +217,10 @@ Necesita tu sesión de GitHub de publicador.
 👉 Contame qué querés mejorar del DT.
 ```
 
-## Cierre común (Construir y Conocer)
+## Cierre común
 
 ```markdown
-✅ Listo. {Ya estás en {Proyecto} como dueño. | Ya me conocés.}
+✅ {cierre}.
 
 **Qué más podés hacer:**
 - **`/ayuda`** — te digo qué comando o especialista usar
@@ -259,13 +236,14 @@ Necesita tu sesión de GitHub de publicador.
 👉 Pedime lo primero, por ejemplo: «{primer_pedido}».
 ```
 
-`{primer_pedido}` en Conocer: «quiero construir mi proyecto» (lleva a `/bootstrap`).
+`{cierre}` tras bootstrap: `{Proyecto} creado · versión 0.1.0`. En un proyecto que ya existe: `Listo, {name}`.
 
 ## Tras `/yo`, según la carpeta
 
-- Proyecto de un equipo (`origin` de otro repo): **Cierre común** con `{primer_pedido}` = «¿qué hay pendiente?».
-- Proyecto propio, sin `origin`: **Cierre común**.
-- Esta carpeta ya publica El DT (`/oficial` activo): **Cierre del camino (Mantener)**. No pidas `/yo` de nuevo si la sesión ya existe: en la presentación, el 👉 pasa a ser «Contame qué querés mejorar del DT.»
+- Control **30** o **40**: **Paso 2** (nombre del proyecto). No preguntes el camino.
+- Control **10**: **Cierre común** con `{primer_pedido}` = «¿qué hay pendiente?».
+- Control **0** o **50**: **Cierre del camino (Mantener)**. No pidas `/yo` de nuevo si la sesión ya existe: en la presentación, el 👉 pasa a ser «Contame qué querés mejorar del DT.»
+- Recién pasó bootstrap: **Cierre común**.
 
 ## Ritual diario
 

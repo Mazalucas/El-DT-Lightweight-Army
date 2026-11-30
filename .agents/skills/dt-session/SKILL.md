@@ -46,12 +46,12 @@ Quien clona el DT no tiene que encontrar tu sesión, tu roster ni documentación
 10. `mkdir -p vitals/work/inbox/{id}/` solo fuera del checkout oficial.
 11. `./scripts/dt-agent.sh inbox --team --as {id}`. Si hay un URGENTE, decirlo primero. Después, si hay abiertos, una línea: «Tenés N abiertos; `release-bot` tiene M». Si hay agentes `pending` con `owner: {id}`, sumar: «`bot` pide alta: `dt-agent.sh activate bot`». Si no hay nada, no decir nada.
 12. Confirmar id, nombre, rol, inbox y postura. Sumá una línea: los commits de esta carpeta llevan `DT-Member: {id}` (salvo publicación del DT oficial). Si hubo alta en roster o se escribió `collaboration.yaml`: recordar **`/guardar`** para subirlos. En checkout oficial no hay alta que subir.
-13. **Cerrar con un solo paso siguiente**, con el formato del guion [`welcome-message.md`](../dt-setup/references/welcome-message.md): «Paso X de N», **Qué hacemos:**, **Por qué sirve:** y un único 👉; máximo 16 líneas con texto. Antes de ese cierre: si `./scripts/dt-install.sh --check` (macOS) o `dt-install.ps1 -Check` (Windows) no sale 0 y esta conversación todavía no hizo la **pregunta de toolchain**, mandá solo ese texto del guion y esperá. El cierre de abajo va en el mensaje siguiente, no en el mismo. Usá el texto del guion para cada caso:
-    - `origin` es el remoto oficial del DT, no hay `dt-upstream` y no hay `/oficial` → preguntá el camino con el texto **M1** del guion y esperá. No adelantes `/bootstrap`.
-    - `origin` es el remoto oficial del DT y `dt-upstream.md` dice `mode: consumer` → camino elegido en M1: **Construir** («Paso 2 de 3: hacerlo tuyo» → `/bootstrap`) o **Conocer** («Paso 2 de 2: probame»). Si no se sabe, Construir. No pidas `/guardar` antes: `/bootstrap` resetea el roster (la postura se conserva).
-    - `dt-upstream.md` dice `mode: canonical` → camino **Mantener**: «Paso 2 de 2: habilitar la publicación» (`/oficial`) si la carpeta no está activada; si ya lo está, **Cierre del camino (Mantener)**.
-    - Recién pasó `/bootstrap` (sin `origin` y `project-version.yaml` con `initialized: false`) → **Cierre común**: «Qué más podés hacer» + ritual diario en una línea.
-    - `origin` es el repo de un equipo y es la primera vez de esta persona → **Cierre común** con «¿qué hay pendiente?».
+13. **Cerrar con un solo paso siguiente**, con el formato del guion [`welcome-message.md`](../dt-setup/references/welcome-message.md): «Paso X de N», **Qué hacemos:**, **Por qué sirve:** y un único 👉; máximo 16 líneas con texto. Antes de ese cierre: si `./scripts/dt-install.sh --check` (macOS) o `dt-install.ps1 -Check` (Windows) no sale 0 y esta conversación todavía no hizo la **pregunta de toolchain**, mandá solo ese texto del guion y esperá. El cierre de abajo va en el mensaje siguiente, no en el mismo. El camino no se pregunta. Usá el exit de `dt-publish-gate.sh` (ya lo corriste en el paso 1):
+    - **30** o **40** → clone del DT. **Paso 2 de 2** del guion (nombre del proyecto) y seguí `dt-bootstrap`. No pidas `/bootstrap` ni ofrezcas conocer o mantener el DT. No pidas `/guardar` antes: `/bootstrap` resetea el roster (la postura se conserva). El `mode: canonical` que trae el archivo publicado no cambia este caso.
+    - **0** o **50** → **Cierre del camino (Mantener)**. No arranques bootstrap.
+    - **10** → **Cierre común** con «¿qué hay pendiente?».
+    - **20** y ya pasó `/bootstrap` (sin `origin` y `project-version.yaml` con `initialized: false`) → **Cierre común**.
+    - **20**, el repo es El DT y todavía no hay proyecto → mismo **Paso 2** que en 30/40.
     - Otro caso → «Pedime lo que necesites».
 
 ## Modo agente
@@ -78,7 +78,7 @@ Resolvela en el **mismo** `/yo`, después de saber el nombre. No es un comando a
 1. Si el usuario ya dijo `personal` o equipo/`team` en este mensaje → usar eso. No repreguntar.
 2. Si `collaboration.yaml` ya tiene `posture: personal` o `team` → no preguntar. Mencionala al confirmar.
 3. Si no hay postura válida y `team[]` **ya tenía** al menos una persona (`id` no vacío) antes de este `/yo` → escribir `posture: team`. No preguntar: el roster ya confirma equipo. La persona que se está identificando ahora no cuenta para esa señal.
-4. Si el roster está vacío y no hay postura válida → **una** pregunta de seguimiento con el formato del guion ([`welcome-message.md`](../dt-setup/references/welcome-message.md) § Pregunta de postura): «1. Solo mío · 2. De un equipo» y **Por qué sirve:** «en equipo te consulto más antes de actuar». Guardá `personal` o `team`. No inventes el valor.
+4. Si el roster está vacío y no hay postura válida → **una** pregunta de seguimiento con el formato del guion ([`welcome-message.md`](../dt-setup/references/welcome-message.md) § Pregunta de postura). Esa pregunta **sigue** en el primer `/yo` de un proyecto nuevo: no la saltees. Explicá que la elección cambia la estructura. Opción 2 es equipo; si va a trabajar con agentes, esa es la opción. Guardá `personal` o `team`. No inventes el valor.
 
 `personal` apaga las preguntas rutinarias de la regla `01`. `team` las deja. Las compuertas (secretos, publish gate, doctor) no cambian. Sin archivo, fuera de este `/yo`, la voz sigue siendo team.
 

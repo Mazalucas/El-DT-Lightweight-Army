@@ -5,7 +5,7 @@ type: reference
 status: canonical
 owner: dt-platform
 created: 2026-05-27
-updated: 2026-09-23
+updated: 2026-11-30
 tags:
   - session
   - roster
@@ -71,12 +71,12 @@ Lo escribe **`/yo`**. No forma parte de la sesión local. Forma: [collaboration.
 
 | `posture` | Efecto |
 |-----------|--------|
-| `personal` | Sin preguntas rutinarias de la regla `01`. Compuertas iguales. |
-| `team` | Preguntas de validación antes de actuar. |
+| `personal` | Una persona. Sin preguntas rutinarias de la regla `01`. Compuertas iguales. |
+| `team` | Equipo: roster, bandejas y lugar para agentes. Preguntas de validación antes de actuar. |
 
-Si el archivo no existe, la voz es `team`. `/yo` pregunta solo cuando el roster está vacío y no hay `posture` válida. Un roster que **ya tenía** al menos una persona antes de este `/yo` fija `team` sin preguntar. Comportamiento: [precedence.md](../../vitals/specs/precedence.md).
+Si el archivo no existe, la voz es `team`. En el primer `/yo` de un proyecto nuevo (roster vacío y sin `posture` válida) la pregunta **sigue**: explica que la elección cambia la estructura y que, si va a trabajar con agentes, corresponde equipo. Un roster que **ya tenía** al menos una persona antes de este `/yo` fija `team` sin preguntar. Comportamiento: [precedence.md](../../vitals/specs/precedence.md).
 
-`/bootstrap` borra este archivo al resetear el template y no hace la entrevista.
+`/bootstrap` conserva este archivo si el `/yo` de ese recorrido ya lo escribió, y no repite la pregunta.
 
 ## Related docs
 

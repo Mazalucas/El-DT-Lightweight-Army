@@ -6,6 +6,14 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
+## [1.20.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v1.20.0) - 2026-11-30
+
+Minor. Quien clona el DT arma su proyecto sin elegir camino. Quien ya lo usa en el día a día sigue igual.
+
+- **Bienvenida:** después de `/yo` pide el nombre y un sí antes de soltar la copia. No pregunta si construir, conocer o mantener el DT.
+- **Postura:** el primer `/yo` sigue preguntando si el proyecto es personal o de equipo, y aclara que equipo es la estructura si vas a trabajar con agentes.
+- **Dónde está:** guía `DOC-GUIDE-006` y referencia `DOC-REF-001`.
+
 ## [1.19.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v1.19.0) - 2026-11-25
 
 Minor. Un script instala git, Ruby, GitHub CLI, Node y Python en macOS o Windows. Quien ya usa el DT sigue igual: Atelier y video no entran solos.

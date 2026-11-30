@@ -3,7 +3,7 @@
 # El DT — Director de proyecto con IA
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-**v1.19.0**
+**v1.20.0**
 
 Novedades de cada release: [CHANGELOG.md](CHANGELOG.md) · [GitHub Releases](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases)
 
@@ -26,7 +26,7 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ## Índice
 
-- [Qué trae v1.19.0](#que-trae)
+- [Qué trae v1.20.0](#que-trae)
 - [Novedades de cada release](CHANGELOG.md)
 - [Empezá acá](#empezá-acá)
 - [Ritual del día](#ritual-del-día)
@@ -39,15 +39,15 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ---
 
-## Qué trae v1.19.0 {#que-trae}
+## Qué trae v1.20.0 {#que-trae}
 
-Capacidad nueva sobre **v1.18.0**. Quien ya trabaja con el DT no tiene que cambiar de hábito. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
+La primera vez es más corta. Quien ya trabaja con el DT sigue con el mismo ritual. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
 
 | Tema | Qué cambia |
 |------|------------|
-| **Setup** | Un script instala git, Ruby, GitHub CLI, Node y Python en macOS o Windows. |
-| **Si falla un camino** | Sin Homebrew o sin winget, sigue por descarga directa o por las Command Line Tools. |
-| **Bienvenida** | Pregunta si instalar solo cuando falta algo. Atelier y video no entran en el perfil base. |
+| **Bienvenida** | Un clone pasa a ser tu proyecto. Después de `/yo` pide el nombre y un sí. |
+| **Sin camino** | No pregunta si construir, conocer o mantener el DT. Publicar el framework sigue siendo `/oficial`. |
+| **Postura** | El primer `/yo` pregunta si es personal o de equipo. Con agentes, la opción es equipo. |
 ---
 
 ## Empezá acá
@@ -93,7 +93,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dt-install.ps1
 
 Diseño (Atelier) y video no entran en ese perfil. Si los querés: `--full` en Mac, o `-Full` en Windows. Guía: [instalar-toolchain-dt.md](docs/02_guides/instalar-toolchain-dt.md).
 
-En el chat: **`/bienvenida`**. El DT se presenta y te guía de a un paso. Si el script no se corrió y falta alguna herramienta, pregunta si instalarla. Después: `/yo` y, si es tu proyecto, `/bootstrap`. Guía de la charla: [primer-setup-dt.md](docs/02_guides/primer-setup-dt.md).
+En el chat: **`/bienvenida`**. El DT se presenta y te guía de a un paso. Si el script no se corrió y falta alguna herramienta, pregunta si instalarla. Después: `/yo`, el nombre del proyecto y un sí. Guía de la charla: [primer-setup-dt.md](docs/02_guides/primer-setup-dt.md).
 
 No hace falta `/actualizar` en un clone recién hecho — usalo cuando el remoto del producto o del template tenga novedades.
 
@@ -341,7 +341,7 @@ Flujo: **marketing-strategist** lee la matriz y deriva. Carril Remotion → **re
 1. **Clone** this repo (or **Use this template** on GitHub).
 2. **Install the toolchain** (git, Ruby, GitHub CLI, Node.js, Python). Skips what you already have. macOS: `./scripts/dt-install.sh`. Windows PowerShell: `powershell -ExecutionPolicy Bypass -File .\scripts\dt-install.ps1`. Atelier and video: `--full` / `-Full`. Guide: [instalar-toolchain-dt.md](docs/02_guides/instalar-toolchain-dt.md).
 3. In chat: **`/bienvenida`** then **`/yo`**. If a base tool is still missing, the DT asks before installing. See [primer-setup-dt.md](docs/02_guides/primer-setup-dt.md).
-4. **Daily ritual:** `/actualizar` → `/yo` → work → `/guardar` (pushes to this checkout's remote; the official DT repo only after the owner runs `/oficial` here. A new project starts with `/bootstrap`)
+4. **Daily ritual:** `/actualizar` → `/yo` → work → `/guardar` (pushes to this checkout's remote; the official DT repo only after the owner runs `/oficial` here. A fresh clone becomes your project during `/bienvenida`)
 5. **Design:** `/atelier` · **Video:** [`tools/video/ROUTING.md`](tools/video/ROUTING.md) (`/recordly`, `/brag` o `/remotion`) · **Knowledge:** `/ordenar` · **Security:** `/hack` · **Deep work:** `/orquestar` or `/fast-lane`
 6. **Repair IDE drift:** `/setup` — see [ide-setup.md](docs/02_guides/ide-setup.md)
 

@@ -1,6 +1,6 @@
 ---
 name: dt-setup
-description: "[Rutina/Framework] Primera vez o repair multi-IDE. /bienvenida = charla guiada de a un paso (checklist en silencio, pregunta de camino, /yo). Si faltan git, Ruby, gh, Node o Python, pregunta antes de instalar. /setup = repair drift. Use when the user invokes /bienvenida, /setup, or first conversation post-clone without session."
+description: "[Rutina/Framework] Primera vez o repair multi-IDE. /bienvenida = charla corta: /yo y, en un clone del DT, el proyecto se crea sin preguntar el camino. Si faltan git, Ruby, gh, Node o Python, pregunta antes de instalar. /setup = repair drift. Use when the user invokes /bienvenida, /setup, or first conversation post-clone without session."
 ---
 
 # dt-setup
@@ -20,7 +20,7 @@ Registro de IDEs: `vitals/config/ide-targets.yaml`. No hardcodear IDEs en este s
 
 ## Modo A — first-run (default en `/bienvenida`)
 
-La bienvenida es una **charla**: **un paso por mensaje**, y esperás la respuesta antes de seguir. El primer mensaje es la **Presentación** del guion (quién soy, para qué existo, objetivo, `/yo` y `/ayuda`). El camino de un clone se pregunta después, si todavía no está elegido. Guion obligatorio: [`references/welcome-message.md`](references/welcome-message.md).
+La bienvenida es una **charla**: **un paso por mensaje**, y esperás la respuesta antes de seguir. El primer mensaje es la **Presentación** del guion (quién soy, para qué existo, objetivo, `/yo` y `/ayuda`). El camino no se pregunta: un clone del DT se convierte en el proyecto de quien lo abre. Guion obligatorio: [`references/welcome-message.md`](references/welcome-message.md).
 
 El clone **ya trae** `.cursor/`, `.agents/`, `.claude/`, commands y skills en Git. El usuario **no necesita Ruby** para empezar.
 
@@ -28,8 +28,8 @@ El clone **ya trae** `.cursor/`, `.agents/`, `.claude/`, commands y skills en Gi
 2. Correr **en silencio** [`references/first-run-checklist.md`](references/first-run-checklist.md): paths, Git, desajuste. No lo muestres salvo que falle.
 3. En silencio, `./scripts/dt-install.sh --check` (macOS) o `powershell -ExecutionPolicy Bypass -File .\scripts\dt-install.ps1 -Check` (Windows). Si sale 0, no hables de instalar. Si sale distinto de 0, guardá las líneas `✗` / `FALTA` para la pregunta de toolchain. **No instales** en este paso.
 4. Si el checklist falla, mandá **M0-B**. Si no, mandá **solo la Presentación**. Esperá la respuesta.
-5. Con `/yo` empieza `dt-session`. Si el check de toolchain falló y esta conversación todavía no lo preguntó, `dt-session` manda **solo** esa pregunta (guion) y espera. Recién con la respuesta sigue M1 o el paso 2. Si todavía no hay camino (clone del DT, sin `dt-upstream`, sin `/oficial`), la pregunta de camino va **después**, con el texto M1 del guion. Según la opción, registrá dt-upstream (abajo) e instalá el pre-push con `./scripts/dt-oficial.sh install-hook`.
-6. `dt-session` cierra con el paso siguiente del camino. No repitas la presentación.
+5. Con `/yo` empieza `dt-session`. Si el check de toolchain falló y esta conversación todavía no lo preguntó, `dt-session` manda **solo** esa pregunta (guion) y espera. Recién con la respuesta sigue el paso 2. No preguntes si quiere construir, conocer o mantener el DT.
+6. `dt-session` cierra con el paso siguiente. En un clone del DT (control de publicación **30** o **40**) ese paso es el nombre del proyecto y abre `dt-bootstrap` sin pedir que escriban `/bootstrap`. No repitas la presentación.
 7. **No correr** `sync-ide` ni `dt-doctor` salvo desajuste evidente **y** que el usuario pida reparar → modo B.
 
 ### Pregunta de toolchain
@@ -56,17 +56,17 @@ Nada más en el repo hasta `/yo`. Si la persona eligió instalar (pregunta de to
 
 ### Registro dt-upstream (first-run)
 
-Si el repo parece El DT (`AGENTS.md` + `vitals/config/commands-meta.yaml`) **y** existe `origin` **y** no existe remote `dt-upstream`, la **pregunta de camino (M1)** lo resuelve. No hagas una pregunta aparte.
+Si el repo parece El DT (`AGENTS.md` + `vitals/config/commands-meta.yaml`) **y** el control de publicación sale **30** o **40**, registrá consumidor **sin preguntar**, al entrar al paso 2 (antes de soltar `origin`):
 
-1. **Opción 1 o 2 → consumidor** (default en clone antes de `/bootstrap`):
+```bash
+git remote add dt-upstream "$(git remote get-url origin)"
+```
 
-   ```bash
-   git remote add dt-upstream "$(git remote get-url origin)"
-   ```
+Copiar `vitals/config/dt-upstream.example.md` → `vitals/config/dt-upstream.md` con `mode: consumer` y `framework_version` = contenido de `VERSION` **en ese momento** (el clone todavía trae el semver del DT). Eso **no** autoriza a escribir ese número en la app. Después de `/bootstrap`, `VERSION` es del producto y no se vuelve a copiar a `framework_version` desde `/guardar`.
 
-   Copiar `vitals/config/dt-upstream.example.md` → `vitals/config/dt-upstream.md` con `mode: consumer` y `framework_version` = contenido de `VERSION` **en ese momento** (el clone todavía trae el semver del DT). Eso **no** autoriza a escribir ese número en la app. Después de `/bootstrap`, `VERSION` es del producto y no se vuelve a copiar a `framework_version` desde `/guardar`.
+Instalá el pre-push con `./scripts/dt-oficial.sh install-hook`.
 
-2. **Opción 3 → canónico:** `mode: canonical` en el frontmatter (Fase B de `/actualizar` se omite). Eso no habilita el push. Publicar al remoto oficial exige `/oficial` en este checkout, con la sesión de GitHub del dueño.
+La bienvenida **no** escribe `mode: canonical`. El archivo que trae el clone puede decir `canonical` porque así se publica la plantilla: en un clone eso no significa que la persona mantiene el DT. El rumbo oficial lo cambia el dueño con `/oficial`, en la carpeta que él activa. Si el control sale **0** o **50**, no toques `dt-upstream.md` y no arranques bootstrap.
 
 No commitear durante `/bienvenida` salvo que el usuario pida `/guardar`. Si ese `/guardar` apunta al remoto oficial y la carpeta no está activada, el gate corta: no pidas acceso.
 

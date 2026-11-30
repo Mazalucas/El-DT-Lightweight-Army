@@ -5,7 +5,7 @@ type: guide
 status: canonical
 owner: dt-platform
 created: 2026-06-23
-updated: 2026-11-25
+updated: 2026-11-30
 tags:
   - onboarding
   - setup
@@ -13,7 +13,7 @@ tags:
   - first-run
 domain:
   - meta
-summary: Primera vez tras clonar El DT — /bienvenida te guía de a un paso (camino, /yo y /bootstrap si es tu proyecto), sin Ruby ni comandos por IDE.
+summary: Primera vez tras clonar El DT — /bienvenida te identifica y convierte la copia en tu proyecto, sin preguntar el camino.
 related:
   - DOC-GUIDE-001
   - DOC-GUIDE-007
@@ -46,9 +46,9 @@ Tras clonar el repo, escribí **`/bienvenida`**: el DT te guía de a un paso. No
 1. git clone <url-del-repo>
 2. cd <carpeta-del-repo>
 3. Abrí Cursor, Antigravity, Claude Code u otro IDE soportado
-4. En el chat: /bienvenida → elegí 1, 2 o 3
+4. En el chat: /bienvenida
 5. /yo → "Soy Ana García, analista"
-6. Si es tu proyecto: /bootstrap → /yo otra vez
+6. Nombre del proyecto y un sí
 7. Trabajá y al cerrar: /guardar
 ```
 
@@ -56,7 +56,7 @@ Tras clonar el repo, escribí **`/bienvenida`**: el DT te guía de a un paso. No
 
 ## Qué hace `/bienvenida`
 
-Es una charla corta. La IA revisa la estructura en silencio, se presenta (quién es, para qué está y en qué te ayuda) y te hace **una** pregunta: qué querés hacer (construir tu proyecto, conocer el DT o mantener el DT oficial). Después te guía de a un paso: `/yo` y, si es tu proyecto, `/bootstrap` y otra vez `/yo`. Cada paso te dice **qué hacemos** y **por qué sirve**. Al final te muestra **qué más podés hacer** y el ritual diario. Si falta estructura, te pide **`/setup`**. Si faltan git, Ruby, GitHub CLI, Node o Python, pregunta si instalarlos y solo corre el script si decís que sí. No borra carpetas. Registra el upstream del DT y el hook `pre-push`, local y sin commit.
+Es una charla corta. La IA revisa la estructura en silencio y se presenta (quién es, para qué está y en qué te ayuda). Después, `/yo`. En un clone del DT el paso siguiente ya es tu proyecto: te pide el nombre y un sí antes de soltar la copia. No pregunta si querés construir, conocer o mantener el DT. Quien publica el framework lo hace con `/oficial` en su carpeta, sin que esta charla lo ofrezca. Cada paso te dice **qué hacemos** y **por qué sirve**. Al final te muestra **qué más podés hacer** y el ritual diario. Si falta estructura, te pide **`/setup`**. Si faltan git, Ruby, GitHub CLI, Node o Python, pregunta si instalarlos y solo corre el script si decís que sí. No borra carpetas hasta ese sí. Registra el upstream del DT como consumidor y el hook `pre-push`, local y sin commit.
 
 Si abrís el repo por primera vez **sin** haber corrido `/yo`, la IA puede arrancar la misma charla por su cuenta.
 
