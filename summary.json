@@ -1,19 +1,19 @@
 {
   "repo": "Mazalucas/El-DT-Lightweight-Army",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "note": "count suma los días archivados. uniques no se suman: son por día, en series/*.json.",
   "clones": {
-    "count": 956,
-    "days": 85
+    "count": 974,
+    "days": 86
   },
   "views": {
     "count": 110,
-    "days": 85
+    "days": 86
   },
   "latest": {
     "stars": 4,
     "forks": 0,
     "watchers": 0,
-    "date": "2026-12-04"
+    "date": "2026-12-05"
   }
 }
