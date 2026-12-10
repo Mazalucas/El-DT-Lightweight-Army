@@ -6,6 +6,7 @@ Usá este archivo para decidir **qué leer primero** y no inflar el contexto.
 |----------|---------|
 | ¿Cuál es el último pulso / estado reciente? | [pulse/current.md](pulse/current.md) |
 | ¿Cómo escribir pulse, compactar, presupuesto de contexto? | [specs/protocolo-vitals-ia.md](specs/protocolo-vitals-ia.md) |
+| ¿Aprendizaje entre chats? | [specs/modos-de-trabajo.md](specs/modos-de-trabajo.md) · `/aprender` (este chat) · `/aprendizajes` (lo guardado) |
 | ¿Memoria sugerida (inbox / accepted / opt-in)? | [memory/README.md](memory/README.md) y [specs/protocolo-memoria-dt.md](specs/protocolo-memoria-dt.md) |
 | ¿Precedencia fast-lane vs no-cómplice vs seguridad? | [specs/precedence.md](specs/precedence.md) |
 | ¿Multi-repo / a qué proyecto aplica un pedido de Git? | [specs/multi-project.md](specs/multi-project.md) y [workspace.yaml.example](workspace.yaml.example) |
@@ -19,7 +20,6 @@ Usá este archivo para decidir **qué leer primero** y no inflar el contexto.
 | ¿Commands y taglines (YAML canónico)? | [config/commands-meta.yaml](config/commands-meta.yaml) |
 | ¿Quién trabaja en esta máquina? | `ops/session.yaml` (local; usar `/yo`) |
 | ¿Equipo en Git? | [config/roster.yaml](config/roster.yaml) (vacío al clonar) |
-| ¿Google Drive / Gmail / Calendar? | `/drive` `/gmail` `/calendar` · marketplace / Store / Connectors · [google-apps-mcp.md](specs/google-apps-mcp.md) · `DOC-GUIDE-009` · `DOC-DEC-006` |
 | ¿Skills iguales en todos los IDE? | `/skills` · [skill-standard.md](specs/skill-standard.md) · canon `.cursor/skills/` |
 | ¿Roles del proyecto? | [config/roles.yaml](config/roles.yaml) (`roles: []` = texto libre en /yo) |
 | ¿Forma de session.yaml? | [ops/README.md](ops/README.md) · DOC-REF-001 |

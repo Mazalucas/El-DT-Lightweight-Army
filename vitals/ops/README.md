@@ -37,6 +37,10 @@ Lo crea **`/dt-config`** (`scripts/dt-context-profile.rb`). No pide `/yo` y no g
 
 Sin ese archivo, el equipo usa el perfil **Recomendado**: personalidad, protocolos, especialistas y equipo en cada mensaje. El resto entra cuando el tema aparece.
 
+## Aprendizajes (`modos.yaml`)
+
+Lo escriben **`/aprender`** y el panel **Para la próxima**. **`/aprendizajes`** muestra la lista. Está en `.gitignore` (este proyecto, esta PC). Spec: `vitals/specs/modos-de-trabajo.md`.
+
 ## Checkout oficial (`canonical-checkout.yaml`)
 
 Lo crea **`/oficial`** en la carpeta que el dueño confirma. Está en `.gitignore`. Sin ese archivo, `/guardar` no publica al remoto oficial del DT.

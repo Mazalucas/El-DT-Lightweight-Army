@@ -1,5 +1,11 @@
 # Protocolo de memoria sugerida (opt-in)
 
+## Relación con modos de trabajo
+
+El flujo habitual de aprendizaje **no pasa por aquí**. Ver [`modos-de-trabajo.md`](modos-de-trabajo.md): una sola decisión clara alcanza para proponer una frase en el chat; lo aceptado vive en `vitals/ops/modos.yaml` (local).
+
+Este protocolo sirve para **promoción aparte**: convertir un patrón ya validado (por ejemplo un modo `aceptada` con `firmeza: repetida`) en propuesta de parche a `.cursor/rules/` o memoria versionada, **solo si el usuario lo pide**.
+
 ## Objetivo
 
 Capturar **patrones repetidos** de decisión o preferencia del equipo para proponer allowlists o directivas, **sin auto-aplicar** cambios a reglas del IDE.

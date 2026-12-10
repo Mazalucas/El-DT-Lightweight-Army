@@ -6,6 +6,16 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
+## [2.0.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.0.0) - 2026-12-10
+
+Major. El framework ya no trae Gmail, Drive ni Calendar. Quien clona sigue armando su proyecto. Quien publicaba el DT desde el checkout oficial sigue igual.
+
+- **Google:** salen los commands `/drive`, `/gmail` y `/calendar`, sus skills y el ADR que los instalaba. Un conector se agrega en el IDE y pasa por el freno de instalación (`DOC-DEC-006`).
+- **Clone:** un nombre parecido al publisher no dispara `/oficial`. Sin la marca local, la copia es un proyecto propio.
+- **Marca:** la primera vez, brand guardian pregunta si la marca ya existe. La ficha vive en `docs/03_reference/marca.md` (`DOC-DESIGN-002`). El repo del DT no trae una marca inventada.
+- **Aprender:** `/aprender` mira esta conversación y propone hasta dos frases. `/aprendizajes` lista lo guardado en esta PC. El panel **Para la próxima** solo aparece si corregiste cómo debe portarse el DT en chats siguientes, una vez por conversación.
+- **Dónde está:** spec `vitals/specs/modos-de-trabajo.md`, plantilla `docs/99_meta/templates/template-marca.md`, README «Qué trae».
+
 ## [1.20.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v1.20.0) - 2026-11-30
 
 Minor. Quien clona el DT arma su proyecto sin elegir camino. Quien ya lo usa en el día a día sigue igual.

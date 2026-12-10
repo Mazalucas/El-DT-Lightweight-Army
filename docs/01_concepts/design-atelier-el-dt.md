@@ -5,7 +5,7 @@ type: concept
 status: canonical
 owner: dt-platform
 created: 2026-06-13
-updated: 2026-11-10
+updated: 2026-12-10
 tags:
   - design
   - atelier
@@ -17,6 +17,7 @@ related:
   - DOC-REF-002
   - DOC-ARCH-002
   - DOC-DEC-003
+  - DOC-DESIGN-002
 priority: high
 source_of_truth: true
 ---
@@ -36,6 +37,7 @@ source_of_truth: true
 |------|-----------|
 | Índice | `.cursor/skills/design/README.md` |
 | Contexto | `.agents/design-context.md` (local; criterio en `SPEC-DESIGN-001` § Contexto de diseño) |
+| Marca | `docs/03_reference/marca.md` (la escribe brand guardian; contrato `DOC-DESIGN-002`) |
 | Motor | `ruby scripts/dt-design-select.rb` |
 | Skill táctica | una por tarea bajo `design/` |
 | Datos | `vitals/data/design/*.yaml` (solo scripts) |

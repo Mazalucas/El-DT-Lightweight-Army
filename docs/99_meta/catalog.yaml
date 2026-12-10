@@ -3,7 +3,7 @@
 # Convención id: DOC-<DOMINIO>-<NNN> — ver id-registry.md
 
 version: 1
-updated: "2026-11-30"
+updated: "2026-12-10"
 documents:
   - id: DOC-ARCH-002
     title: "Arquitectura de la capacidad Atelier"
@@ -41,10 +41,10 @@ documents:
     type: decision
     tags: [adr, context, tokens, rules]
   - id: DOC-DEC-006
-    title: "ADR-006: Descontinuar google-drive-dt — MCP oficiales de Google por IDE"
-    path: 05_decisions/adr-006-mcp-google-oficial.md
+    title: "ADR-006: El DT no incluye Gmail, Drive ni Calendar"
+    path: 05_decisions/adr-006-sin-integracion-google.md
     type: decision
-    tags: [adr, google, mcp, drive, gmail, calendar]
+    tags: [adr, google, mcp]
   - id: DOC-DEC-007
     title: "ADR-007: Agentes miembro e inbox en Git"
     path: 05_decisions/adr-007-agentes-miembro-inbox.md
@@ -55,6 +55,11 @@ documents:
     path: 01_concepts/design-atelier-el-dt.md
     type: concept
     tags: [design, atelier, ui, ux]
+  - id: DOC-DESIGN-002
+    title: "Ficha de marca del proyecto"
+    path: 03_reference/marca-proyecto.md
+    type: reference
+    tags: [design, brand, reference]
   - id: DOC-GUIDE-001
     title: "Configuración multi-IDE — Cursor, Antigravity, Claude, Codex, Copilot"
     path: 02_guides/ide-setup.md
@@ -95,11 +100,6 @@ documents:
     path: 02_guides/atelier-impeccable-sync.md
     type: guide
     tags: [atelier, impeccable, guide, vendor]
-  - id: DOC-GUIDE-009
-    title: "Google Drive, Gmail y Calendar como contexto del equipo — setup para usuarios"
-    path: 02_guides/google-contexto-setup.md
-    type: guide
-    tags: [drive, gmail, calendar, google, onboarding, contexto-equipo, mcp, antigravity, cursor]
   - id: DOC-GUIDE-016
     title: "Capturar y ordenar conocimiento con /ordenar"
     path: 02_guides/ordenar-captura-conocimiento.md
@@ -130,11 +130,6 @@ documents:
     path: 06_operations/git-colaboracion-dt.md
     type: runbook
     tags: [git, collaboration, session]
-  - id: DOC-OPS-002
-    title: "Google Workspace — permitir los MCP oficiales (Cursor / Antigravity / Claude)"
-    path: 06_operations/drive-google-cloud-admin.md
-    type: runbook
-    tags: [drive, gmail, calendar, google-cloud, oauth, security, mcp]
   - id: DOC-OV-001
     title: "Portal de documentación del proyecto"
     path: README.md

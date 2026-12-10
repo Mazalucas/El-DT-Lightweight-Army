@@ -16,14 +16,6 @@ La regla `00-orquestador-core` obliga este paso. No es `/hack`. No ejecutes el c
 | `git clone`, submodule o tool vendido al repo | Leer docs de algo que ya está instalado |
 | Paquete que no figura en el lockfile ni en el manifiesto | |
 
-## Paso 0 — atajo oficial
-
-Si lo que se va a conectar es el plugin o conector de **Drive, Gmail o Calendar** que piden `/drive`, `/gmail` o `/calendar`, no abras el cuestionario. Una línea:
-
-> Es el conector oficial que pide el DT. **Instalar.**
-
-Seguí el skill de esa app. No recorras Google Cloud Console.
-
 ## Qué mirar (sin instalar)
 
 1. **Qué es y de dónde sale.** Nombre, tipo, URL o marketplace. Quién lo publica.

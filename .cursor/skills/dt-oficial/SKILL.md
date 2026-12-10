@@ -9,6 +9,8 @@ Spec: [`vitals/specs/canonical-publish.md`](../../../vitals/specs/canonical-publ
 
 Por defecto **ninguna** carpeta publica al DT. Este comando escribe una marca local, gitignored, en la carpeta que el dueño confirma.
 
+No invoques este skill salvo que el mensaje de la persona contenga `/oficial`, `/oficial off` o `/oficial status`. Un clone, `mode: canonical`, el exit 30 o un nombre parecido al publisher no son invocación. Lucas no es Mazalucas.
+
 Lo que se publica es el framework. No viaja la sesión, el roster con personas, la postura de esta máquina ni el cuaderno `vitals/work/inbox/`. `roster.yaml` en Git se queda con `team: []`. Si el gate sale **50**, esos rastros están en el árbol: no se commitean.
 
 ## Invocaciones
@@ -36,7 +38,7 @@ Lo que se publica es el framework. No viaja la sesión, el roster con personas, 
    ```
 
 4. Exit **0** y la salida ya dice que el checkout está activo: no vuelvas a preguntar.
-5. Exit **1**: mostrá el motivo y pará. No ofrezcas pedir acceso, ni invitación, ni `gh auth` para publicar el DT con otra cuenta.
+5. Exit **1**: mostrá el motivo y pará. No reintentes, salvo el único reintento que el propio mensaje de `activate` pide cuando no pudo leer `gh` y la persona ya escribió `/oficial`. No ofrezcas pedir acceso, ni invitación, ni `gh auth` para publicar el DT con otra cuenta.
 
 ## Apagar
 

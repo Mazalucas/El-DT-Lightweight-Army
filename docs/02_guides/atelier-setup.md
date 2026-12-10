@@ -5,7 +5,7 @@ type: guide
 status: canonical
 owner: dt-platform
 created: 2026-06-13
-updated: 2026-06-25
+updated: 2026-12-10
 tags:
   - design
   - atelier
@@ -18,6 +18,7 @@ related:
   - DOC-REF-004
   - DOC-REF-008
   - DOC-GUIDE-008
+  - DOC-DESIGN-002
 priority: high
 source_of_truth: true
 ---
@@ -37,6 +38,8 @@ Craft escribe código UI directamente (stack web default). Frontend interviene p
 `/atelier init` ejecuta la skill `design-context` y crea `.agents/design-context.md`.
 
 Si existe `.agents/product-marketing.md`, se importa la sección de producto — no duplicar.
+
+La marca que se defiende es `docs/03_reference/marca.md` (`DOC-DESIGN-002`). Si no está, brand guardian la pide una vez. Design context apunta a esa ficha y no guarda una segunda paleta.
 
 ## 2. Selección de design system
 

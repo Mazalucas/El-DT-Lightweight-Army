@@ -5,14 +5,13 @@ type: guide
 status: canonical
 owner: dt-platform
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-10
 tags:
   - security
   - plugins
   - mcp
 summary: Antes de instalar un plugin, MCP, repo o paquete nuevo, el DT para y da un veredicto.
 related:
-  - DOC-GUIDE-009
   - DOC-META-001
 keywords:
   - plugin
@@ -36,6 +35,6 @@ Cuando alguien pide traer un plugin, un MCP, un repo, un paquete que el proyecto
 2. Dice un solo veredicto: **Instalar**, **Instalar con límite** o **No instalar**.
 3. Instala recién en el paso siguiente, y solo si el veredicto fue **Instalar** y ya se lo habían pedido.
 
-Reinstalar lo que el lockfile ya fija no pasa por este freno. Drive, Gmail y Calendar, cuando los pide el propio DT, se resumen en una línea.
+Reinstalar lo que el lockfile ya fija no pasa por este freno.
 
 El detalle para la IA está en la skill `dt-revisar-instalacion`. Una revisión a fondo del código es `/hack`, y no reemplaza este paso.

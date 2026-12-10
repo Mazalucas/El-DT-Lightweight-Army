@@ -108,18 +108,16 @@ Approved brand exceptions go here too, each with its reason.
 - Motion: prefers-reduced-motion honored
 ```
 
-## 8. Brand Manual (required before decks)
+## 8. Brand Manual (pointer)
 
-Complete before any presentation work. See `references/brand-manual-checklist.md`.
+The brand that gets defended is `docs/03_reference/marca.md` (`DOC-DESIGN-002`). This section points there. It does not store a second palette.
 
 ```markdown
-- **Logo:** path or wordmark description
-- **Primary / accent / background:** hex values
-- **Typography:** display + body (+ font URLs)
-- **Tone:** formal | expressive | technical
-- **Restrictions:** prohibited colors, photo policy, legal disclaimers
-- **Source:** PDF manual | interview date
+- **Ficha:** docs/03_reference/marca.md
+- **Estado:** draft | active | ausente
 ```
+
+Before a deck, read the ficha. If it is missing, follow the brand-guardian gate. See `references/brand-manual-checklist.md`.
 
 ## 9. Open Decisions
 

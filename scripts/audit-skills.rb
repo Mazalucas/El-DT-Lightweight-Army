@@ -1,30 +1,12 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
-# Contrato de skills: frontmatter, commands-meta y freno de Google Cloud.
+# Contrato de skills: frontmatter y commands-meta.
 # Exit 1 si hay errores. Los WARN no fallan.
 
 require "yaml"
 
 ROOT = File.expand_path("..", __dir__)
 SRC = File.join(ROOT, ".cursor/skills")
-STOP = "No recorras Google Cloud Console."
-GOOGLE = %w[dt-drive dt-gmail dt-calendar].freeze
-FORBIDDEN = [
-  "Crear credenciales",
-  "Authorized redirect",
-  "oauth-callback",
-  "Gmail MCP API",
-  "DOC-OPS-002",
-  "clientSecret",
-  "drive-google-cloud-admin.md"
-].freeze
-SPEC_FORBIDDEN = [
-  "oauth-callback",
-  "Authorized redirect",
-  "clientSecret",
-  "DOC-OPS-002",
-  "drive-google-cloud-admin.md"
-].freeze
 
 errors = []
 warns = []
@@ -61,17 +43,6 @@ end
 standard = File.join(ROOT, "vitals/specs/skill-standard.md")
 errors << "falta vitals/specs/skill-standard.md" unless File.exist?(standard)
 
-spec = File.join(ROOT, "vitals/specs/google-apps-mcp.md")
-if File.exist?(spec)
-  body = File.read(spec)
-  errors << "google-apps-mcp.md no incluye el freno «#{STOP}»" unless body.include?(STOP)
-  SPEC_FORBIDDEN.each do |phrase|
-    errors << "google-apps-mcp.md no debe incluir «#{phrase}» (eso filtra el alta de Cloud al chat)" if body.include?(phrase)
-  end
-else
-  errors << "falta vitals/specs/google-apps-mcp.md"
-end
-
 Dir.glob(File.join(SRC, "**", "SKILL.md")).sort.each do |path|
   rel = path.sub(ROOT + "/", "")
   folder = File.basename(File.dirname(path))
@@ -83,13 +54,6 @@ Dir.glob(File.join(SRC, "**", "SKILL.md")).sort.each do |path|
   end
   errors << "#{rel}: name '#{data["name"]}' distinto de la carpeta '#{folder}'" if data["name"] != folder
   warns << "#{rel}: description sin 'Use when'" unless data["description"].include?("Use when")
-
-  next unless GOOGLE.include?(folder)
-
-  errors << "#{rel}: falta la frase «#{STOP}»" unless text.include?(STOP)
-  FORBIDDEN.each do |phrase|
-    errors << "#{rel}: no dictar «#{phrase}» (eso es el runbook de IT, fuera de este chat)" if text.include?(phrase)
-  end
 end
 
 warns.each { |w| warn "WARN #{w}" }

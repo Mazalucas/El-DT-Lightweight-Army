@@ -46,15 +46,12 @@ Leé `DT_PRODUCT_VERSION`, `DT_FRAMEWORK_VERSION` y `DT_VERSION_ACTION`. Si bump
 - `vitals/ops/canonical-checkout.yaml`
 - `vitals/ops/collaboration.local.yaml`
 - `vitals/ops/context-profile.yaml`
+- `vitals/ops/modos.yaml`
 - `.cursor/rules/99-perfil-local.mdc`
 - `.claude/rules/99-perfil-local.md`
 - `.agents/rules/99-perfil-local.md`
 - `.env`, `.env.local`, `*.credentials`
 - `vitals/workspace.yaml`
-- `vitals/config/drive-context.yaml`
-- `vitals/config/gmail-context.yaml`
-- `vitals/config/calendar-context.yaml`
-- `vitals/config/google-apps.yaml`
 - `vitals/work/inbox/**/draft-*`
 
 ## Gate de publicación (antes del bump)
@@ -66,7 +63,7 @@ Corré `./scripts/dt-publish-gate.sh`. El exit es una decisión. Leé la línea 
 | **0** | Este checkout está activado con `/oficial` y el árbol no lleva rastros personales. Seguí el flujo completo, incluido push y tag al DT. El commit **no** lleva `operator_id`. |
 | **10** | `origin` es otro repo. Seguí el flujo y pusheá a ese `origin`. No hables del remoto oficial ni de pedir acceso. El commit sí puede llevar `operator_id`. |
 | **20** | No hay `origin`. Podés commitear en local. Sin `git push` y sin `dt-tag-version.sh --push`. No agregues el remoto oficial. Siguiente paso: un repo propio o `/bootstrap`. |
-| **30** o **40** | **Pará.** Sin bump, sin commit, sin push, sin tag. Copiá el mensaje del script. No ofrezcas acceso, invitación ni `gh auth` para publicar el DT. Si el 40 dice **keyring o sandbox** y el operador acaba de mostrar `gh api user` = publisher en su terminal, reintentá el gate **una vez** sin sandbox (el agente necesita el llavero). No es un rechazo de identidad. |
+| **30** o **40** | **Pará.** Sin bump, sin commit, sin push, sin tag. Copiá el mensaje del script. No ofrezcas acceso, invitación ni `gh auth` para publicar el DT. No corras `/oficial`. Si el **40** dice **keyring o sandbox**, la persona invocó `/guardar` y acaba de mostrar `gh api user` = publisher en su terminal, reintentá el gate **una vez** sin sandbox. Una sola vez. No es un rechazo de identidad. |
 | **50** | El checkout es oficial, pero hay sesión, roster con personas, inbox, postura o notas locales en el árbol. **Pará.** No las stagees ni las borres. El `roster.yaml` versionado sigue en `team: []`. Cuando eso no esté en el commit, volvé a correr el gate. |
 | otro | Pará y mostrá la salida. |
 
@@ -77,7 +74,7 @@ Corré `./scripts/dt-publish-gate.sh`. El exit es una decisión. Leé la línea 
 1. `git status` — si **no hay cambios** (salvo archivos excluidos) → **detener** sin bump.
    - Si los únicos cambios versionables son coordinación de agentes (`vitals/work/inbox/**` salvo `draft-*`, y opcionalmente `vitals/config/roster.yaml` o `vitals/pulse/**` solo por inbox) → **no** sigas este flujo con bump. Usá `./scripts/dt-agent.sh sync --message "chore(inbox): …"` (trailer `DT-Member`). Sin tag ni CHANGELOG de producto.
 2. **Gate** — `./scripts/dt-publish-gate.sh`. Aplicá la tabla de arriba antes de tocar `VERSION`.
-3. `git reset HEAD vitals/ops/session.yaml vitals/ops/canonical-checkout.yaml vitals/ops/collaboration.local.yaml vitals/ops/context-profile.yaml .cursor/rules/99-perfil-local.mdc .claude/rules/99-perfil-local.md .agents/rules/99-perfil-local.md` si quedaron staged. En gate **0**, tampoco stagees `roster.yaml` si `team` no está vacío, ni `vitals/work/inbox/`, ni `vitals/config/collaboration.yaml`.
+3. `git reset HEAD vitals/ops/session.yaml vitals/ops/canonical-checkout.yaml vitals/ops/collaboration.local.yaml vitals/ops/context-profile.yaml vitals/ops/modos.yaml .cursor/rules/99-perfil-local.mdc .claude/rules/99-perfil-local.md .agents/rules/99-perfil-local.md` si quedaron staged. En gate **0**, tampoco stagees `roster.yaml` si `team` no está vacío, ni `vitals/work/inbox/`, ni `vitals/config/collaboration.yaml`.
 4. **Resolver VERSION del producto** (consumer: nunca la del DT):
 
    ```bash

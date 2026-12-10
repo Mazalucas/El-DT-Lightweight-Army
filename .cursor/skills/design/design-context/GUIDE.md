@@ -16,6 +16,7 @@ Criterio (path, local vs git, who writes it): `vitals/specs/design-skills-protoc
 1. Check for `.agents/design-context.md` (the only path — no legacy locations).
 2. If `.agents/product-marketing.md` exists, **import** positioning, audience, and tone — do not duplicate; link and extend with design-specific fields.
 3. If neither exists, offer auto-draft from codebase + brief interview.
+4. Brand source is `docs/03_reference/marca.md` (`DOC-DESIGN-002`). If the task applies or defends a brand and that file is missing, stop and follow the brand-guardian gate. Do not open a second interview here.
 
 ## Workflow
 
@@ -39,7 +40,7 @@ Follow `references/context-schema.md`. Required:
 - **Tokens summary** — primary palette, type stack, radius, spacing baseline.
 - **Anti-patterns** — explicit exclusions (e.g. no purple gradients, no Inter default).
 - **A11y baseline** — AA default; AAA if gov/health/fintech signals.
-- **Brand manual** — only before deck/presentation work: logo, palette, typography, tone, restrictions (see `references/brand-manual-checklist.md`).
+- **Brand manual** — pointer to `docs/03_reference/marca.md`. Do not copy a second palette. Before a deck, the checklist reads that file (`references/brand-manual-checklist.md`).
 
 ### Step 3: Validate
 

@@ -22,7 +22,6 @@ Una skill, todos los IDE. El canon es `.cursor/skills/`. Los espejos salen de `v
 
 - `name` = carpeta. `description` con `Use when`.
 - Paso que cambia por IDE → tabla o spec, no un párrafo solo para Cursor.
-- `/drive` `/gmail` `/calendar` incluyen `No recorras Google Cloud Console.` Marketplace / Store primero. No citan el runbook de IT. No dictan el alta en Cloud.
 
 ## No hacer
 

@@ -3,7 +3,7 @@
 # El DT — Director de proyecto con IA
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-**v1.20.0**
+**v2.0.0**
 
 Novedades de cada release: [CHANGELOG.md](CHANGELOG.md) · [GitHub Releases](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases)
 
@@ -26,28 +26,28 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ## Índice
 
-- [Qué trae v1.20.0](#que-trae)
+- [Qué trae v2.0.0](#que-trae)
 - [Novedades de cada release](CHANGELOG.md)
 - [Empezá acá](#empezá-acá)
 - [Ritual del día](#ritual-del-día)
 - [Qué puede hacer El DT](#qué-puede-hacer-el-dt)
 - [Comandos principales](#comandos-principales)
-- [Google — `/drive` `/gmail` `/calendar`](#google-drive--drive)
 - [Ordenar · Hack · Legal · Atelier · Video · Marketing](#ordenar--captura-de-conocimiento)
 - [Quick setup (English)](#quick-setup-english)
 - [Para el equipo técnico](#para-el-equipo-técnico)
 
 ---
 
-## Qué trae v1.20.0 {#que-trae}
+## Qué trae v2.0.0 {#que-trae}
 
-La primera vez es más corta. Quien ya trabaja con el DT sigue con el mismo ritual. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
+El DT deja de traer Gmail, Drive y Calendar. Quien clona arma su proyecto, y puede guardar cómo quiere trabajar. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
 
 | Tema | Qué cambia |
 |------|------------|
-| **Bienvenida** | Un clone pasa a ser tu proyecto. Después de `/yo` pide el nombre y un sí. |
-| **Sin camino** | No pregunta si construir, conocer o mantener el DT. Publicar el framework sigue siendo `/oficial`. |
-| **Postura** | El primer `/yo` pregunta si es personal o de equipo. Con agentes, la opción es equipo. |
+| **Sin Google en el framework** | Salen `/drive`, `/gmail` y `/calendar`. Un conector se instala en el IDE, con el freno de instalación. |
+| **Clone** | Un nombre parecido al dueño no activa `/oficial`. La copia nueva es tu proyecto. |
+| **Marca** | La primera vez, brand guardian pide la marca y la deja en `docs/03_reference/marca.md`. |
+| **Aprender** | `/aprender` mira este chat. `/aprendizajes` es lo que el proyecto recuerda en esta PC. El panel **Para la próxima** casi no aparece. |
 ---
 
 ## Empezá acá
@@ -60,7 +60,6 @@ La primera vez es más corta. Quien ya trabaja con el DT sigue con el mismo ritu
 | Algo puntual ya definido | `/fast-lane` |
 | Diseñar una web, dashboard o presentación | `/atelier` |
 | Crear un video | Leé [`tools/video/ROUTING.md`](tools/video/ROUTING.md): `/recordly`, `/brag`, Hyperframes o `/remotion` |
-| Consultar Drive, Gmail o Calendar | `/drive`, `/gmail` o `/calendar` (opcional — ver [abajo](#google-drive--drive)) |
 | Volcar briefs, notas o dumps a la memoria del equipo | `/ordenar` |
 | Auditar seguridad del proyecto (auth, API, secrets…) | `/hack` |
 | Auditar cumplimiento legal (privacidad, cookies, cobros, menores) | `/auditoria-legal` |
@@ -111,7 +110,6 @@ No hace falta `/actualizar` en un clone recién hecho — usalo cuando el remoto
 | **`/yo`** | Decir quién sos en esta computadora |
 | **Trabajar** | Pedir lo que necesites (`/orquestar`, diseño, video, docs…) |
 | **`/guardar`** | Guardar tu trabajo — bump, sync y tag. Publica en el remoto de este proyecto; el repo oficial del DT solo si el dueño activó esta carpeta con `/oficial` |
-| **`/drive`** | Conectar Google Drive y elegir carpetas como contexto del equipo (opcional) |
 
 Si la IA no sabe quién sos, te pedirá **`/yo`** antes de escribir en el repo. Tu identidad en esta PC **no se sube a GitHub** — es privada.
 
@@ -121,7 +119,6 @@ Si la IA no sabe quién sos, te pedirá **`/yo`** antes de escribir en el repo. 
   bienvenida → yo → trabajar → guardar
   actualizar = proyecto + aviso si hay DT nuevo
   actualizar-dt = cuando quieras incorporar el framework
-  drive = Google Drive (carpetas que elijas, solo en tu PC)
   dt-config = cuánto contexto del DT, solo en esta PC
   tu identidad en esta PC = solo local
 ```
@@ -182,10 +179,9 @@ Detalle: [protocolos DT](.cursor/rules/01-protocolos-dt.mdc).
 | **`/guardar`** | Guardar tu trabajo — la IA elige el bump, sync README/paquetes, tag `vX.Y.Z`. El repo oficial del DT solo con `/oficial` |
 | **`/bootstrap`** | Usar este clone como base de tu proyecto y soltar el remoto del DT |
 | **`/oficial`** | El dueño marca esta carpeta como el único checkout que publica al DT |
-| **`/drive`** | Conectar Google Drive y registrar carpetas para que la IA las consulte |
-| **`/gmail`** | Plugin oficial. Etiquetas, hilos y borradores; no envía mail |
-| **`/calendar`** | Plugin oficial. Listar y crear eventos |
 | **`/dt-config`** | Elegir qué reglas van en cada mensaje. El perfil queda en esta PC |
+| **`/aprender`** | Mirar esta conversación y proponer qué recordar. Nada se guarda solo |
+| **`/aprendizajes`** | Ver o soltar lo que este proyecto ya recuerda en esta PC |
 | **`/orquestar`** | Tarea grande — pipeline completo en 8 pasos |
 | **`/fast-lane`** | Algo puntual ya definido — menos preguntas rutinarias |
 | **`/cuestionar`** | Solo análisis — sin ejecutar |
@@ -204,25 +200,6 @@ Detalle: [protocolos DT](.cursor/rules/01-protocolos-dt.mdc).
 | **`/skills`** | Dejar las skills iguales en todos los IDE |
 
 Grupos completos y taglines: [commands-meta.yaml](vitals/config/commands-meta.yaml).
-
----
-
-## Google Drive, Gmail y Calendar — `/drive` `/gmail` `/calendar` {#google-drive--drive}
-
-Integración **opcional** con el **MCP oficial del IDE** (marketplace Cursor, MCP Store Antigravity, Connectors Claude). El DT **pregunta si autorizás una app o las tres**. Nada de eso se sube a GitHub.
-
-| Command | Qué hace |
-|---------|----------|
-| `/drive` | Carpetas de Drive (solo lectura) |
-| `/gmail` | Etiquetas / queries; borradores en hilo (no envía) |
-| `/calendar` | Calendarios; listar y crear eventos |
-
-1. **`/yo`**
-2. El command de la app — embudo una vs todas
-3. Instalar y autenticar el plugin o conector oficial
-4. Selector local (`vitals/config/*-context.yaml`, no Git)
-
-**Guía:** [google-contexto-setup.md](docs/02_guides/google-contexto-setup.md) · **Admin (solo IT):** [drive-google-cloud-admin.md](docs/06_operations/drive-google-cloud-admin.md) · **ADR:** [DOC-DEC-006](docs/05_decisions/adr-006-mcp-google-oficial.md)
 
 ---
 
@@ -414,7 +391,7 @@ Detalle: [scripts/README.md](scripts/README.md).
 
 Fuente canónica de skills: [`.cursor/skills/`](.cursor/skills/) (espejo Antigravity/Claude vía `sync-ide`). Reglas de delegación: [`.cursor/rules/03-catalogo-subagentes.mdc`](.cursor/rules/03-catalogo-subagentes.mdc).
 
-**Skills de rutina DT** (no son subagentes): `dt-setup`, `dt-session`, `dt-config`, `dt-ordenar`, `git-actualizar`, `git-guardar`, `dt-drive`, `dt-gmail`, `dt-calendar`, `dt-actualizar`, `dt-oficial`, `github-save-release`.
+**Skills de rutina DT** (no son subagentes): `dt-setup`, `dt-session`, `dt-config`, `dt-ordenar`, `git-actualizar`, `git-guardar`, `dt-actualizar`, `dt-oficial`, `github-save-release`.
 
 **Skills de carril o diagnóstico** (sin subagente nuevo): `video-routing`, `recordly`, `brag`, `analisis-propuesta`.
 

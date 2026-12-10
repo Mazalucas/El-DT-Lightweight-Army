@@ -53,14 +53,14 @@ Antes de cualquier `git push`, de un commit que vaya a publicarse, o de `/guarda
    - `50` — el checkout es oficial, pero hay sesión, roster con personas, inbox, postura o notas. No las subas. `roster.yaml` se publica con `team: []`.
    - `10` — `origin` es otro repo. El push va ahí.
    - `20` — no hay `origin`. Commit local permitido. Sin push. No agregues el remoto oficial.
-   - `30` o `40` — `origin` es el DT oficial y este checkout no puede publicar. Pará antes del bump, del commit y del push. No pidas acceso, no invites colaboradores y no sugieras `gh auth` para publicar el DT. Otro proyecto: stash si hace falta, `/bootstrap`, remoto propio. Traer el framework: `/actualizar-dt`. El dueño, en la carpeta del DT: `/oficial`.
+   - `30` o `40` — `origin` es el DT oficial y este checkout no puede publicar. Pará antes del bump, del commit y del push. No pidas acceso, no invites colaboradores y no sugieras `gh auth` para publicar el DT. Otro proyecto: stash si hace falta, `/bootstrap`, remoto propio. Traer el framework: `/actualizar-dt`. No corras `/oficial`: lo escribe el dueño, a mano, en la carpeta del DT.
 
-`mode: canonical` y `/yo` no autorizan el push. El permiso es `vitals/ops/canonical-checkout.yaml`, local y gitignored, escrito solo por `/oficial`.
+`mode: canonical` y `/yo` no autorizan el push. El permiso es `vitals/ops/canonical-checkout.yaml`, local y gitignored, escrito solo por `/oficial`. Un clone, el modo de la plantilla o un nombre parecido al publisher (Lucas no es Mazalucas) no activan esa marca. `activate` corre solo si el mensaje de la persona contiene `/oficial`.
 
 Spec: `vitals/specs/canonical-publish.md`.
 
 ## `/guardar`
 
-Excluir: `session.yaml`, `canonical-checkout.yaml`, `context-profile.yaml`, `99-perfil-local`, `.env`, `*.credentials`, `vitals/workspace.yaml`, `drive-context.yaml`, `gmail-context.yaml`, `calendar-context.yaml`, `google-apps.yaml`. Requiere sesión válida (`/yo` previo) y el gate de arriba. `/dt-config` no autoriza este paso.
+Excluir: `session.yaml`, `canonical-checkout.yaml`, `context-profile.yaml`, `modos.yaml`, `99-perfil-local`, `.env`, `*.credentials`, `vitals/workspace.yaml`. Requiere sesión válida (`/yo` previo) y el gate de arriba. `/dt-config` no autoriza este paso.
 
 Referencia: `docs/00_overview/memoria-equipo-mecanismos-dt.md` (`DOC-OV-004`)

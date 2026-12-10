@@ -5,7 +5,7 @@ type: overview
 status: draft
 owner: dt-platform
 created: 2026-04-19
-updated: 2026-06-13
+updated: 2026-12-10
 tags:
   - guides
 domain:
@@ -33,6 +33,5 @@ Responder: **cómo hago X**.
 
 - [Configuración multi-IDE (Cursor y Antigravity)](ide-setup.md) (`DOC-GUIDE-001`)
 - [Adoptar El DT en un repositorio existente](adopt-dt-in-existing-repo.md) (`DOC-GUIDE-003`)
-- [Google Drive, Gmail y Calendar — setup usuarios](google-contexto-setup.md) (`DOC-GUIDE-009`)
 
 [Portal `docs/`](../README.md)

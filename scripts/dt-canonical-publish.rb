@@ -178,12 +178,11 @@ module DtCanonicalPublish
   def inactive_message(url, publisher)
     <<~MSG.strip
       Este checkout no puede publicar al DT.
-      El destino es el remoto oficial (#{url}) y esta carpeta no está activada con /oficial.
+      El destino es el remoto oficial (#{url}) y esta carpeta no está activada.
+      No ejecutes /oficial. No compares el nombre de la persona con #{publisher}.
       No hago bump, ni commit, ni push. No pidas acceso al repo.
-
-      Si esta carpeta es el DT de verdad y tu GitHub es #{publisher}: /oficial
-      Si es otro proyecto: `git stash`, `/bootstrap`, `git stash pop`, y un origin propio.
-      Para traer el framework: /actualizar-dt.
+      Siguiente paso: esta copia es un proyecto propio (`/bootstrap` y un origin propio).
+      Para traer mejoras del framework: /actualizar-dt.
     MSG
   end
 
@@ -192,8 +191,7 @@ module DtCanonicalPublish
       Hay una marca de /oficial, pero la carpeta no coincide.
       Marcada: #{saved}
       Esta: #{current}
-      No publico desde esta copia. No pidas acceso al repo.
-      Si esta es la carpeta del DT y sos el dueño, corré /oficial acá.
+      No publico desde esta copia. No ejecutes /oficial acá. No pidas acceso al repo.
       Si es otro proyecto: /bootstrap y un origin propio.
     MSG
   end
@@ -208,18 +206,24 @@ module DtCanonicalPublish
 
   def unread_github_message(publisher)
     <<~MSG.strip
-      Este remoto es el DT oficial. No pude leer `gh api user` desde este proceso (keyring o sandbox).
-      Eso no significa que no seas #{publisher}. En una terminal de esta máquina:
-        gh api user --jq .login
-      Si imprime #{publisher}, reintentá el gate sin sandbox (el agente necesita el llavero).
+      Esta carpeta tiene la marca de /oficial, pero no pude leer `gh api user` (keyring o sandbox).
+      No ejecuto /oficial. No reintento por mi cuenta. No comparo nombres con #{publisher}.
       No hago bump, ni commit, ni push.
+    MSG
+  end
+
+  def activate_unread_message(publisher)
+    <<~MSG.strip
+      /oficial no marcó la carpeta: no pude leer `gh api user` (keyring o sandbox).
+      Si en tu terminal `gh api user --jq .login` imprime #{publisher}, reintentá este comando una vez.
+      Si el login es otro, paro. No pido acceso ni cambio de usuario.
     MSG
   end
 
   def wrong_login_message(shown, publisher)
     <<~MSG.strip
       Este remoto es el DT oficial. La sesión de GitHub es #{shown} y quien publica es #{publisher}.
-      No hago bump, ni commit, ni push. No pidas acceso ni cambies de usuario para publicar el DT.
+      Paro. No hago bump, ni commit, ni push. No pido acceso ni cambio de usuario.
       Para traer el framework: /actualizar-dt.
       Para tu proyecto: /bootstrap y un origin propio.
     MSG
@@ -559,7 +563,7 @@ module DtCanonicalPublish
     login = github_login
     unless login == publisher
       if @github_probe_failed || login.nil? || login.empty?
-        exit report(1, unread_github_message(publisher))
+        exit report(1, activate_unread_message(publisher))
       end
       exit report(1, wrong_login_message(login, publisher))
     end
@@ -670,6 +674,16 @@ end
     raise "team vacío contó personas" unless empty.empty?
     people = roster_people("version: 1\nteam:\n  - id: ana\n    name: Ana\n")
     raise "no detectó una persona en el roster" unless people.size == 1
+
+    sample_url = "https://github.com/#{base}.git"
+    inactive = inactive_message(sample_url, config["login"])
+    raise "el gate vuelve a invitar a activar /oficial" if inactive.include?("tu GitHub es") || inactive.include?("corré /oficial")
+    raise "el gate de un clone no frena /oficial" unless inactive.include?("No ejecutes /oficial")
+    mismatch = path_mismatch_message("/tmp/otra", "/tmp/esta")
+    raise "un path distinto pide /oficial" if mismatch.include?("corré /oficial")
+    unread = unread_github_message(config["login"])
+    raise "el gate pide reintentar solo" if unread.include?("reintentá")
+    raise "activate perdió el reintento explícito" unless activate_unread_message(config["login"]).include?("reintentá este comando una vez")
 
     puts "self-check OK #{base}"
   end

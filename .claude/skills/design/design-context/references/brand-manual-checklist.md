@@ -1,10 +1,13 @@
 # Brand manual — checklist mínimo (presentaciones)
 
-Usar cuando el operador **no tiene** manual de marca formal pero necesita generar una presentación (slide deck HTML, scroll pitch, Keynote spec).
+Usar antes de una presentación (slide deck HTML, scroll pitch, Keynote spec).
 
 ## Gate
 
-El DT/Atelier **no genera** la presentación hasta completar este checklist o recibir un PDF/guía de marca.
+La fuente es `docs/03_reference/marca.md` (`DOC-DESIGN-002`). Leela primero.
+
+- Si no existe, no generes la presentación y no entrevistes acá. Seguí el gate de brand guardian: una pregunta, ¿la marca ya existe o la estamos creando?
+- Si existe, usá los campos completos. Un `pendiente` se nombra. No inventes el valor para poder seguir.
 
 ## Checklist (entrevista rápida)
 
@@ -42,22 +45,15 @@ El DT/Atelier **no genera** la presentación hasta completar este checklist o re
 
 ## Dónde registrar
 
-Guardar respuestas en `.agents/design-context.md`:
+La ficha `docs/03_reference/marca.md` guarda logo, color, tipo, tono y restricciones. Assets en `docs/03_reference/marca/`.
+
+En `.agents/design-context.md` la sección Brand manual solo apunta:
 
 ```markdown
 ## Brand manual
 
-| Campo | Valor |
-|-------|-------|
-| Logo | … |
-| Primario | #… |
-| Acento | #… |
-| Display font | … |
-| Body font | … |
-| Tono | … |
-| Restricciones | … |
-
-Fuente: [manual PDF / entrevista YYYY-MM-DD]
+- **Ficha:** docs/03_reference/marca.md
+- **Estado:** draft | active
 ```
 
 Mapear a tokens:
@@ -69,8 +65,8 @@ Mapear a tokens:
 
 Ofrecer:
 
-1. **Opción A:** `/atelier init` — entrevista guiada y guardar en design-context
-2. **Opción B:** Usar design system Atelier default (Material, Carbon, etc.) con placeholders neutros — **documentar** que falta marca real
-3. **Opción C:** Posponer generación hasta recibir manual
+1. **Opción A:** brand guardian escribe `docs/03_reference/marca.md` con lo que haya y el resto en `pendiente`
+2. **Opción B:** design system Atelier default (Material, Carbon, etc.) con placeholders neutros — la ficha dice que falta marca real
+3. **Opción C:** posponer la presentación hasta recibir el brandbook
 
 No inventar paleta de un cliente conocido ni copiar estilos de propuestas confidenciales compartidas como referencia estructural.

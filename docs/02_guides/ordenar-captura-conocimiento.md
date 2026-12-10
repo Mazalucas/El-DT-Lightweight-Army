@@ -5,7 +5,7 @@ type: guide
 status: canonical
 owner: dt-platform
 created: 2026-08-04
-updated: 2026-08-04
+updated: 2026-12-10
 tags:
   - documentation
   - ordenar
@@ -50,7 +50,7 @@ review_cycle_days: 90
 
 **Cubre:** flujo `/ordenar`, destinos, modos, manifest, relación con inbox y `/guardar`.
 
-**No cubre:** auditoría de seguridad (`/hack`), verificación numérica (`/verificar`), sync de Drive (`/drive`).
+**No cubre:** auditoría de seguridad (`/hack`), verificación numérica (`/verificar`).
 
 ## Prerequisitos
 

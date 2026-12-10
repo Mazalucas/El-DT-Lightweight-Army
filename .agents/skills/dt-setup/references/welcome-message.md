@@ -85,7 +85,9 @@ No se pregunta. Ni «¿hacemos que el DT sea tu proyecto?», ni «escribí `/boo
 | **10** | El remoto ya es otro proyecto. **Cierre común**, `{primer_pedido}` = «¿qué hay pendiente?». No hagas bootstrap. |
 | **20** | Sin remoto. Si ya pasó bootstrap, **Cierre común**. Si no, tratá el caso como **Construir** solo cuando el repo es El DT (`AGENTS.md` + `vitals/config/commands-meta.yaml`). |
 
-El `mode: canonical` que viene en el clone es la plantilla publicada. No es una elección de la persona. El dueño cambia el rumbo con `/oficial`, sin que esta charla lo ofrezca.
+El `mode: canonical` que viene en el clone es la plantilla publicada. No es una elección de la persona. El dueño cambia el rumbo escribiendo `/oficial` en su carpeta, sin que esta charla lo ofrezca ni lo corra.
+
+No existe `vitals/ops/canonical-checkout.yaml` → el camino es **Construir**, aunque el login de GitHub sea el publisher. El parecido de un nombre con ese login no cuenta. No corras `./scripts/dt-oficial.sh activate` salvo que el mensaje de la persona contenga `/oficial`.
 
 Si dice con todas las letras que solo quiere mirar, no arranques bootstrap. Respondé y usá el **Cierre común**. No ofrezcas esa opción vos.
 
@@ -198,7 +200,7 @@ Si elige **2**, una sola pregunta: qué cambia (nombre, URL de un repo, o conser
 
 ## Camino Mantener
 
-Solo control **0** o **50**. No es una opción de la charla y no pide `/oficial`: la carpeta ya publica.
+Solo control **0** o **50**, y solo si ya existe `vitals/ops/canonical-checkout.yaml`. No es una opción de la charla y no pide `/oficial`: la carpeta ya publica.
 
 **Cierre del camino (Mantener)**:
 

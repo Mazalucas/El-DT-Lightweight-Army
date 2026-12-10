@@ -12,10 +12,9 @@
 | [sync-catalog.rb](sync-catalog.rb) | Deriva `docs/99_meta/catalog.yaml` del frontmatter; `--next <DOMINIO>` da el próximo ID libre |
 | [sync-commands-from-meta.sh](sync-commands-from-meta.sh) | YAML → `.cursor/commands/` + `.agents/workflows/` |
 | [sync-skills-parity.sh](sync-skills-parity.sh) | Solo `.agents/skills/`. Para todos los IDE usá `sync-ide.sh` o `/skills` |
-| [audit-skills.rb](audit-skills.rb) | Contrato de skills (frontmatter, commands, freno de Google Cloud) |
+| [audit-skills.rb](audit-skills.rb) | Contrato de skills (frontmatter y commands) |
 | [atelier-detect.sh](atelier-detect.sh) | Anti-slop determinístico (Impeccable CLI, 44+ reglas) sobre archivos o URLs |
 | [dt-design-select.rb](dt-design-select.rb) | Selección de estilo/sistema Atelier según brief (motor de `/atelier select`) |
-| [setup-drive.sh](setup-drive.sh) | Guía MCP Google oficial por IDE; `--remove-legacy` saca `google-drive-dt` |
 | [project-version.rb](project-version.rb) | Motor de aislamiento product vs DT (`resolve`, `guard`, `doctor`) |
 | [project-bump-version.sh](project-bump-version.sh) | Incrementa `VERSION` (aborta en consumer si todavía es la del DT) |
 | [project-sync-version.sh](project-sync-version.sh) | Propaga `VERSION` al producto; en consumer no escribe `framework_version` |
@@ -24,6 +23,7 @@
 | [test-ruby-utf8-locale.sh](test-ruby-utf8-locale.sh) | Tests: los scripts Ruby sobreviven `LANG=C` (Claude Code / CI) |
 | [lib/force_utf8.sh](lib/force_utf8.sh) / [lib/force_utf8.rb](lib/force_utf8.rb) | Candado UTF-8 para entrypoints Ruby (`RUBYOPT=-EUTF-8:UTF-8`) |
 | [dt-context-profile.rb](dt-context-profile.rb) | `/dt-config` — perfil local de reglas siempre activas. No va a Git |
+| [dt-modos.rb](dt-modos.rb) | `/aprender`, `/aprendizajes` y panel **Para la próxima**. No va a Git |
 
 Upstream DT (`/actualizar` Fase B, `/actualizar-dt`): instrucciones en **Markdown** — skills `git-actualizar` y `dt-actualizar` + `vitals/specs/dt-upstream-config.md`. **Sin scripts Ruby de sync.**
 

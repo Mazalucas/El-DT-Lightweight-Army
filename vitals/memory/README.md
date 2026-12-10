@@ -1,6 +1,8 @@
 # Memoria sugerida del DT (`vitals/memory`)
 
-La memoria aquí **no sustituye** las Project Rules del IDE. Es un **bandeja de propuestas** cuando se detectan patrones repetidos de trabajo o preferencias del equipo.
+La memoria aquí **no sustituye** las Project Rules del IDE. Es un **bandeja de propuestas** para promover un patrón a regla versionada.
+
+El aprendizaje día a día de **cómo trabajar** va por [**modos de trabajo**](../specs/modos-de-trabajo.md) (`vitals/ops/modos.yaml`, local). Esta carpeta es el carril aparte.
 
 ## Flujo
 

@@ -33,7 +33,7 @@ Plugin, MCP, repo clonado, paquete que no está en el lockfile, o submodule. Rei
 2. Seguí la skill **`dt-revisar-instalacion`** y mostrá un solo veredicto: **Instalar**, **Instalar con límite** o **No instalar**.
 3. Instalá en el turno siguiente solo si el veredicto fue **Instalar** y la persona ya lo había pedido. Con límite o no instalar, esperá.
 
-Lo que el propio DT manda a conectar (Drive, Gmail, Calendar) es una línea, no el cuestionario. `/hack` no reemplaza este paso. Guía: `docs/02_guides/revisar-instalacion.md` (`DOC-GUIDE-017`).
+`/hack` no reemplaza este paso. Guía: `docs/02_guides/revisar-instalacion.md` (`DOC-GUIDE-017`).
 
 ## Reglas por contexto (description + globs en manifest)
 
@@ -46,9 +46,6 @@ Lo que el propio DT manda a conectar (Drive, Gmail, Calendar) es una línea, no 
 | `08-stack-web-default` | App web, API, deploy | — |
 | `16-numeric-grounding` | Planillas, totales | — |
 | `17-canvas-first` | Auditorías, planes grandes | — |
-| `18-drive-contexto` | Google Drive MCP | `vitals/config/drive-context.yaml*` |
-| `19-gmail-contexto` | Gmail MCP | `vitals/config/gmail-context.yaml*` |
-| `21-calendar-contexto` | Calendar MCP | `vitals/config/calendar-context.yaml*` |
 
 Si la tarea lo implica pero aún no hay archivos abiertos, **leé la regla** (`.cursor/rules/<stem>.mdc`) antes de actuar.
 

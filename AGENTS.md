@@ -19,9 +19,11 @@ Memoria del equipo de **El DT**. Reglas operativas: **`.cursor/rules/`** (Cursor
 | Pulso / specs DT | `vitals/INDEX.md` |
 | Cumplimiento legal de una app | `/auditoria-legal` · `docs/03_reference/auditoria-legal.md` (`DOC-REF-012`) |
 | Captura de conocimiento | `/ordenar` · `docs/02_guides/ordenar-captura-conocimiento.md` (`DOC-GUIDE-016`) |
-| Google Drive / Gmail / Calendar (opcional) | `docs/02_guides/google-contexto-setup.md` · `/drive` `/gmail` `/calendar` |
 | Skills en todos los IDE | `/skills` · `vitals/specs/skill-standard.md` · canon `.cursor/skills/` |
 | Atelier / marketing táctico | `.cursor/skills/atelier/` · guías `design/*/GUIDE.md`, `marketing/*/GUIDE.md` |
+| Aprendizaje entre chats | `/aprender` mira este chat · `/aprendizajes` es lo guardado del proyecto · spec `vitals/specs/modos-de-trabajo.md` |
+| Publicar el framework | Solo si la persona escribió **`/oficial`**. Un clone no se activa solo (`vitals/specs/canonical-publish.md`) |
+| Marca del proyecto | `docs/03_reference/marca.md` cuando existe. La primera vez la pide brand guardian (`DOC-DESIGN-002`) |
 | Paridad multi-IDE | `vitals/config/ide-targets.yaml` · `./scripts/sync-ide.sh` |
 | Agentes miembro e inbox entre agentes | `vitals/specs/agent-inbox.md` · plantilla `vitals/relay/inbox-message-template.md` |
 

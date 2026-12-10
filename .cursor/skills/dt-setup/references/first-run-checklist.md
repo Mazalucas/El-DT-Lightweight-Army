@@ -41,7 +41,7 @@ git remote -v
 - Si `git` no está instalado → no lo instales acá. La pregunta de toolchain del guion ofrece `./scripts/dt-install.sh` (macOS) o `dt-install.ps1` (Windows). Sin un sí, no corras el script.
 - Si no hay `origin` → puede ser repo post-`/bootstrap`; explicar que Fase A de `/actualizar` sincroniza el producto.
 - **dt-upstream:** si el control de publicación sale **30** o **40**, registrar **consumidor** (skill `dt-setup`), sin preguntar el camino. Copiar `vitals/config/dt-upstream.example.md` si falta config. El `mode: canonical` que trae el clone es la plantilla publicada: no lo uses para ofrecer «mantener el DT». `mode: canonical` no autoriza el push. Control **0** o **50**: no reescribas ese archivo.
-- Instalar el pre-push local: `./scripts/dt-oficial.sh install-hook`. Frena un push al remoto oficial si esta carpeta no pasó por `/oficial`. Si no hay Ruby, seguí igual: `/guardar` corre el mismo gate y corta el push.
+- Instalar el freno de push: `./scripts/dt-oficial.sh install-hook`. No activa `/oficial`. Frena un push al remoto oficial si esta carpeta no pasó por `/oficial`. No corras `activate`. Si no hay Ruby, seguí igual: `/guardar` corre el mismo gate y corta el push.
 - Estado local opcional: `vitals/ops/dt-upstream-state.md` (desde `.example.md`, gitignored).
 
 ## 5. Drift evidente (opcional → sugerir modo repair)

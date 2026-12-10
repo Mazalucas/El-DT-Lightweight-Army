@@ -50,7 +50,7 @@ Solo estas, locales y **sin commit**:
 
 - `git remote add dt-upstream …`
 - `vitals/config/dt-upstream.md` (desde `vitals/config/dt-upstream.example.md`)
-- `./scripts/dt-oficial.sh install-hook`
+- `./scripts/dt-oficial.sh install-hook` (freno de push; no es `/oficial`)
 
 Nada más en el repo hasta `/yo`. Si la persona eligió instalar (pregunta de toolchain), corré el script: escribe en el home (`~/.local/el-dt` o `%LOCALAPPDATA%\ElDT`) y puede anotar el PATH. No hace commit.
 
@@ -64,9 +64,9 @@ git remote add dt-upstream "$(git remote get-url origin)"
 
 Copiar `vitals/config/dt-upstream.example.md` → `vitals/config/dt-upstream.md` con `mode: consumer` y `framework_version` = contenido de `VERSION` **en ese momento** (el clone todavía trae el semver del DT). Eso **no** autoriza a escribir ese número en la app. Después de `/bootstrap`, `VERSION` es del producto y no se vuelve a copiar a `framework_version` desde `/guardar`.
 
-Instalá el pre-push con `./scripts/dt-oficial.sh install-hook`.
+Instalá el freno de push con `./scripts/dt-oficial.sh install-hook`. No corras `activate`.
 
-La bienvenida **no** escribe `mode: canonical`. El archivo que trae el clone puede decir `canonical` porque así se publica la plantilla: en un clone eso no significa que la persona mantiene el DT. El rumbo oficial lo cambia el dueño con `/oficial`, en la carpeta que él activa. Si el control sale **0** o **50**, no toques `dt-upstream.md` y no arranques bootstrap.
+La bienvenida **no** escribe `mode: canonical`. El archivo que trae el clone puede decir `canonical` porque así se publica la plantilla: en un clone eso no significa que la persona mantiene el DT. El rumbo oficial lo cambia el dueño escribiendo `/oficial` en la carpeta que él activa. Esta charla no lo corre. Si el control sale **0** o **50** y ya existe `vitals/ops/canonical-checkout.yaml`, no toques `dt-upstream.md` y no arranques bootstrap. Sin ese archivo, el camino es el proyecto propio aunque el login sea el publisher.
 
 No commitear durante `/bienvenida` salvo que el usuario pida `/guardar`. Si ese `/guardar` apunta al remoto oficial y la carpeta no está activada, el gate corta: no pidas acceso.
 

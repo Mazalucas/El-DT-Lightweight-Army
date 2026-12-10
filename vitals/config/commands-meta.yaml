@@ -1,6 +1,6 @@
 # Fuente canónica de commands DT — editar aquí primero, luego reflejar en .cursor/commands y .agents/workflows
 version: 1
-updated: "2026-11-13"
+updated: "2026-12-10"
 locale: es
 
 groups:
@@ -45,30 +45,24 @@ commands:
     when: "Querés publicar a staging o producción; tras bootstrap genera vitals/config/deploy.yaml."
     example: "/deploy production"
     skill: deploy
-  drive:
-    group: routine
-    tagline: "Conectar Drive (plugin oficial) y elegir carpetas como contexto. Solo lectura."
-    when: "Primera vez que querés consultar documentos en Drive con el DT; o para cambiar qué carpetas compartís."
-    example: "/drive"
-    skill: dt-drive
-  gmail:
-    group: routine
-    tagline: "Conectar Gmail (plugin oficial) — etiquetas, hilos y borradores; no envía."
-    when: "Querés que el DT busque mail, responda en un hilo o etiquete. Pregunta si es solo Gmail o las tres apps."
-    example: "/gmail"
-    skill: dt-gmail
-  calendar:
-    group: routine
-    tagline: "Conectar Calendar (plugin oficial) — listar y crear eventos."
-    when: "Querés agenda o crear un evento. Pregunta si es solo Calendar o las tres apps."
-    example: "/calendar"
-    skill: dt-calendar
   dt-config:
     group: routine
     tagline: "Elegir qué reglas van en cada mensaje. El perfil queda en esta PC."
     when: "Querés más o menos contexto del DT, o ver qué está siempre activo y qué entra solo cuando hace falta."
     example: "/dt-config  ·  Recomendado  ·  Docs  ·  Web"
     skill: dt-config
+  aprender:
+    group: routine
+    tagline: "Mirar esta conversación y proponer qué conviene recordar."
+    when: "Querés que el DT lea este chat y proponga frases para chats siguientes. Nada se guarda solo."
+    example: "/aprender"
+    skill: dt-aprender
+  aprendizajes:
+    group: routine
+    tagline: "Ver o soltar lo que este proyecto ya recuerda."
+    when: "Querés la lista de frases aceptadas en este proyecto, o soltar una."
+    example: "/aprendizajes"
+    skill: dt-aprendizajes
   ayuda:
     group: routine
     tagline: "Decime qué necesitás y te señalo un comando o un especialista."

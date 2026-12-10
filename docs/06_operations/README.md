@@ -5,7 +5,7 @@ type: overview
 status: draft
 owner: dt-platform
 created: 2026-04-19
-updated: 2026-04-19
+updated: 2026-12-10
 tags:
   - operations
 domain:
@@ -29,6 +29,5 @@ review_cycle_days: 180
 Runbooks, troubleshooting, monitoreo.
 
 - [Colaboración Git — El DT](git-colaboracion-dt.md) (`DOC-OPS-001`)
-- [Google Workspace — MCP oficiales](drive-google-cloud-admin.md) (`DOC-OPS-002`)
 
 [Portal `docs/`](../README.md)

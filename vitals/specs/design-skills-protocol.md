@@ -33,6 +33,22 @@ Fuente normativa. Skills, overlays y docs enlazan acá; no redefinen.
 4. **Dials V/M/D:** **V** densidad visual · **M** movimiento · **D** profundidad (1–5). Calibración: skill `design-read`.
 5. **El repo del DT no tiene contexto de diseño propio.** El framework versiona el formato y este criterio; cada proyecto escribe el suyo. En el checkout oficial, `dt-publish-gate.sh` bloquea publicarlo.
 
+## Marca del proyecto
+
+Fuente que brand guardian defiende. Contrato humano: [`docs/03_reference/marca-proyecto.md`](../../docs/03_reference/marca-proyecto.md) (`DOC-DESIGN-002`). Plantilla: [`template-marca.md`](../../docs/99_meta/templates/template-marca.md).
+
+| Qué | Dónde | Git |
+|-----|-------|-----|
+| Ficha de marca del proyecto | `docs/03_reference/marca.md` | **Sí**, en el repo del proyecto. El framework no trae una marca inventada |
+| Assets (logo, brandbook) | `docs/03_reference/marca/` | **Sí**, enlazados desde la ficha |
+| Dial y anti-patterns de Atelier | `.agents/design-context.md` | Local. La sección Brand manual **apunta** a la ficha; no es una segunda marca |
+
+1. **Primera vez.** Brand guardian (agente y skill) mira la ficha antes de opinar. Si no está, una pregunta: ¿la marca ya existe o la estamos creando? Después escribe la ficha. No inventa paleta, tono ni logo.
+2. **Ya existe.** Pide brandbook, logo, paleta, tipografía, tono y assets. Lo que no llegó queda `pendiente`.
+3. **No existe.** Brief corto (nombre, para quién, tono, y un color solo si la persona lo tiene). El resto queda `pendiente` y se completa en turnos siguientes.
+4. **Defensa.** Con la ficha presente, el juicio usa solo los campos completos. Un campo `pendiente` se nombra; no se puntúa como si estuviera definido.
+5. **Quién más la lee.** Atelier, design context y el checklist de decks leen esa ficha. Si falta y el pedido aplica marca, delegan en brand guardian. No abren una entrevista paralela.
+
 
 ## Precedencia
 
@@ -61,7 +77,7 @@ Misma regla Markdown-only: `templates/systems/{id}/` + `templates/shared/surface
 | Desde | Hacia | Cuándo |
 |-------|-------|--------|
 | ui-designer | frontend | Implementación de código |
-| ui-designer | brand-guardian | Brand guidelines existentes |
+| ui-designer | brand-guardian | Falta `docs/03_reference/marca.md`, o hay que defender la ficha |
 | ui-designer | content-creator | Copy/marketing (no specs visuales) |
 | atelier | ui-designer | Specs complejas |
 
