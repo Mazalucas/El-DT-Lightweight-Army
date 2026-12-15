@@ -42,7 +42,9 @@ module DtGuardrailsCommon
   LOCAL_GLOBS = [
     ".env.*",
     "*.credentials",
-    "vitals/ops/*.local.yaml"
+    "vitals/ops/*.local.yaml",
+    "vitals/work/inbox/*/private",
+    "vitals/work/inbox/*/private/**"
   ].freeze
 
   def self.root_dir

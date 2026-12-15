@@ -143,6 +143,26 @@ Eso cambia la estructura del proyecto.
 **Por qué sirve:** en equipo quedan el roster, las bandejas y el lugar de los agentes. Si vas a trabajar con agentes, elegí **2**.
 ```
 
+### Pregunta de uso del checkout (dentro de `/yo`, solo la primera vez)
+
+Usar **después** de confirmar identidad y postura. Una sola vez por checkout (`ruby scripts/dt-brief.rb missing-uso` = 0). No combinar con la pregunta de protecciones.
+
+```markdown
+Gracias, {name}. Una pregunta para ordenar la documentación:
+
+¿Para qué vas a usar este checkout?
+
+**Qué hacemos:** elegís el uso principal (podés cambiarlo después con `/entrevista`).
+**Por qué sirve:** el DT sabe si lo reusable va a `docs/` o a tu carpeta privada, sin bajar la calidad.
+
+1. **Construir una app**
+2. **Asistente** — ayuda en el día a día
+3. **Cerebro de un proyecto** — decisiones, arquitectura, contexto de equipo
+4. **Cerebro de mi vida** — notas personales, lo sensible queda fuera de Git
+
+👉 Respondé **1**, **2**, **3** o **4**.
+```
+
 ## Camino Construir (N = 2)
 
 Solo control **30**, **40**, o **20** cuando el repo es El DT y todavía no hay proyecto. `dt-session` manda el paso 2. No pidas `/bootstrap`: el skill `dt-bootstrap` sigue en el mensaje siguiente.

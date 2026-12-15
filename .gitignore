@@ -52,6 +52,8 @@ vitals/charter/proyecto.local.md
 
 # Borradores personales temporales (si usás vitals/work/inbox/)
 vitals/work/inbox/**/draft-*
+# Notas privadas (uso vida / asistente) — no versionar
+vitals/work/inbox/**/private/
 
 # Auditorías de seguridad (/hack) — mapa de debilidades: nunca al remoto
 vitals/work/audits/*

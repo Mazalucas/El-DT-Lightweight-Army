@@ -11,7 +11,7 @@ description: >-
 
 Orquestador de **ingesta → clasificación → documentación → indexación**. Objetivo: maximizar **relevancia por token** (DOC-META-001) — cada pieza en la capa correcta, enlazada y recuperable.
 
-**Guía operativa:** `docs/02_guides/ordenar-captura-conocimiento.md` (`DOC-GUIDE-016`).
+**Guía operativa:** `docs/02_guides/ordenar-captura-conocimiento.md` (`DOC-GUIDE-016`). **Uso del checkout:** [`vitals/specs/checkout-uso.md`](../../../vitals/specs/checkout-uso.md) — correr `ruby scripts/dt-brief.rb uso` antes de la Fase 2 y aplicar el estante de partida.
 
 ## Protocolos DT (heredar)
 
@@ -57,6 +57,8 @@ Por cada ítem registrar en notas internas:
 
 ### Fase 2 — Plan de archivo (antes de escribir)
 
+Leer `uso` (`ruby scripts/dt-brief.rb uso`). Si falla, estante = comportamiento histórico de la matriz. Si ok, aplicar tabla en `vitals/specs/checkout-uso.md`; si el lote contradice el `uso`, una línea en el plan.
+
 Presentar tabla de triage (chat o canvas si hay muchas filas). Matriz detallada: **`references/classification-matrix.md`**.
 
 Columnas mínimas: **Fuente** · **Destino** · **Acción** (`create` \| `merge` \| `archive` \| `defer`) · **ID/tipo** · **Por qué esta capa**.
@@ -69,7 +71,8 @@ Columnas mínimas: **Fuente** · **Destino** · **Acción** (`create` \| `merge`
 | `docs/05_decisions/` | Decisiones con contexto y consecuencias (ADR) |
 | `vitals/work/knowledge/YYYY-MM-DD-{slug}/` | Paquete de sesión + manifest |
 | `vitals/work/knowledge/.../sources/` | Raw voluminoso o no destilado aún |
-| `vitals/work/inbox/{operator_id}/` | Notas personales, borradores de trabajo |
+| `vitals/work/inbox/{operator_id}/private/` | Notas con `uso` vida o asistente (no versionado) |
+| `vitals/work/inbox/{operator_id}/` | Cuaderno versionado; pedir confirmación si `uso` es vida/asistente |
 | `vitals/memory/inbox/` | Solo **propuestas** de patrón DT (con `evidence[]`) — **nunca** auto-promover |
 | `vitals/work/inbox/**/draft-*` | Solo si el operador pide **no versionar** aún |
 

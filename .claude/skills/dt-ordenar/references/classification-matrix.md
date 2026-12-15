@@ -1,6 +1,6 @@
 # Matriz de clasificación — /ordenar
 
-Referencia para **Fase 2** del skill `dt-ordenar`. Autoridad: DOC-META-001 §2 y regla `02-documentacion`.
+Referencia para **Fase 2** del skill `dt-ordenar`. Autoridad: DOC-META-001 §2, regla `02-documentacion` y [`vitals/specs/checkout-uso.md`](../../../../vitals/specs/checkout-uso.md) (estante por `uso`).
 
 ## Pregunta → capa
 
@@ -22,7 +22,7 @@ Referencia para **Fase 2** del skill `dt-ordenar`. Autoridad: DOC-META-001 §2 y
 |-----------|--------|---------|
 | Ya existe doc canónico del tema | `merge` | Enlazar + ampliar sección; no segundo doc |
 | Dump crudo, CSV enorme, logs | `archive` | `sources/` + resumen en `docs/` |
-| Apunte personal, ideas sueltas | `create` | `vitals/work/inbox/{id}/` |
+| Apunte personal, ideas sueltas | `create` | `private/` si `uso` es vida/asistente; si no, `vitals/work/inbox/{id}/` |
 | Patrón repetido del DT (regla) | `defer` | Propuesta en `vitals/memory/inbox/` **solo con evidencia** |
 | Borrador explícito no listo para Git | `archive` | `draft-ordenar-*` bajo inbox (no versionado) |
 | Evento de orquestación relevante | `create` | `vitals/pulse/entries/` (breve) |

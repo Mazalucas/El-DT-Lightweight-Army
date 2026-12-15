@@ -10,6 +10,10 @@ Carga automática con glob `docs/**`. Si vas a crear docs **sin** archivos abier
 
 **Canónico completo:** abrir **`docs/99_meta/protocolo-documentacion-ia.md`** (`DOC-META-001`) antes de crear o refactorizar bajo `docs/`.
 
+## Uso del checkout (estante de partida)
+
+Antes de crear o mover conocimiento, leer `uso`: `ruby scripts/dt-brief.rb uso` o `vitals/specs/checkout-uso.md`. La barra de calidad (capas, frontmatter, fuente única) **no** cambia; cambia el **destino por defecto**. Si contradice el `uso`, decirlo en una línea; no reorganizar solo. Promover desde `vitals/work/inbox/{id}/private/` al cuaderno versionado o a `docs/` requiere confirmación.
+
 ## Capas bajo `docs/`
 
 ```text

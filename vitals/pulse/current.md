@@ -2,7 +2,7 @@
 
 **Último pulse_id:** — (en tu proyecto lo completa `/guardar`; en el checkout oficial del DT el pulse es local)
 
-**Versión template:** 2.1.0
+**Versión template:** 2.2.0
 
 **Resumen:** —
 

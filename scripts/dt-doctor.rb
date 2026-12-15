@@ -21,6 +21,7 @@ require "open3"
 require_relative "project-version"
 require_relative "lib/dt_hygiene"
 require_relative "lib/dt_guardrails_common"
+require_relative "lib/dt_brief"
 
 ROOT = File.expand_path("..", __dir__)
 DOCS = File.join(ROOT, "docs")
@@ -730,11 +731,14 @@ def protections_on?
 end
 
 def check_brief_freshness
-  path = File.join(ROOT, "vitals/charter/proyecto.md")
-  return unless File.exist?(path)
+  warn_("brief", "falta uso del checkout en el brief; /yo o /entrevista") if DtBrief.uso_missing?
 
+  path = DtBrief.effective_brief_for_freshness
+  return unless path && File.exist?(path)
+
+  rel = path.sub(%r{\A#{Regexp.escape(ROOT)}/?}, "")
   age = (Time.now - File.mtime(path)) / 86_400
-  warn_("brief", "proyecto.md sin actualizar hace #{age.round} días; /entrevista") if age > 90
+  warn_("brief", "#{rel} sin actualizar hace #{age.round} días; /entrevista") if age > 90
 end
 
 def check_rule_reading_map

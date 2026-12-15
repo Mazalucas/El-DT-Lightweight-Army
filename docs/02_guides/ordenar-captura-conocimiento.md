@@ -5,7 +5,7 @@ type: guide
 status: canonical
 owner: dt-platform
 created: 2026-08-04
-updated: 2026-12-10
+updated: 2026-12-15
 tags:
   - documentation
   - ordenar
@@ -93,7 +93,8 @@ Skill operativa: `.cursor/skills/dt-ordenar/SKILL.md`.
 |------|-----|
 | `docs/*` | Conocimiento reutilizable del producto/proyecto |
 | `vitals/work/knowledge/` | Paquete de sesión + manifest |
-| `vitals/work/inbox/{id}/` | Cuaderno personal |
+| `vitals/work/inbox/{id}/private/` | Notas privadas (`uso` vida/asistente; no versionado) |
+| `vitals/work/inbox/{id}/` | Cuaderno versionado (confirmar si `uso` es vida/asistente) |
 | `vitals/memory/inbox/` | Propuestas de patrón DT (con aprobación humana) |
 | `draft-ordenar-*` | Borrador local no versionado |
 
@@ -112,6 +113,10 @@ Skill operativa: `.cursor/skills/dt-ordenar/SKILL.md`.
 - Un `/ordenar` por **tema coherente** — mejor retrieval que un mega-dump.
 - Si el material es sensible, decirlo antes; el DT redacta y marca en manifest.
 - Tras `/ordenar`, correr **`/guardar`** para que el equipo reciba los docs.
+
+## Uso del checkout
+
+Antes de clasificar: `ruby scripts/dt-brief.rb uso` y [`vitals/specs/checkout-uso.md`](../../vitals/specs/checkout-uso.md).
 
 ## Related docs
 

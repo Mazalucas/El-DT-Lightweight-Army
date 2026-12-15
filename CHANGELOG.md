@@ -7,6 +7,18 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
 
+## [2.2.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.2.0) - 2026-12-15
+
+Minor. El DT pregunta **una vez** en `/yo` para qué usás el checkout (app, asistente, proyecto o vida) y ajusta el **estante por defecto** sin bajar la calidad de documentación. Lo sensible queda fuera de Git.
+
+- **`uso` del checkout:** `ruby scripts/dt-brief.rb` y spec `vitals/specs/checkout-uso.md`. `/entrevista` lo muestra y permite cambiarlo.
+- **`/yo`:** pregunta el uso solo si falta (antes que protecciones). Guion en `welcome-message.md`.
+- **Privado:** `vitals/work/inbox/{id}/private/` en `.gitignore`; guardrails y doctor frenan si se trackea.
+- **Regla `02` y `/ordenar`:** mismo estante de partida según `uso`.
+- **CI:** `scripts/test-dt-brief.sh`.
+
+Detalle: [entrevista](docs/03_reference/entrevista.md) · [ordenar](docs/02_guides/ordenar-captura-conocimiento.md).
+
 ## [2.1.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.1.0) - 2026-12-15
 
 Minor. Protecciones para que la IA no suba claves ni borre de más, y una forma corta de cerrar el trabajo verificado. Quien ya usa El DT sigue igual: las protecciones arrancan apagadas hasta `/guardrails`.

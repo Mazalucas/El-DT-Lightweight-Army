@@ -259,7 +259,7 @@ documents:
     title: "Entrevista de contexto"
     path: 03_reference/entrevista.md
     type: reference
-    tags: [onboarding, context]
+    tags: [onboarding, context, checkout-uso]
   - id: DOC-REF-023
     title: "ECC vs DT — comparativa de agentes"
     path: 03_reference/ecc-comparativa-agentes.md

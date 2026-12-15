@@ -25,4 +25,5 @@ jobs:
           ./scripts/test-ruby-utf8-locale.sh
           ./scripts/test-project-version-isolation.sh
           ./scripts/test-dt-agent.sh
+          ./scripts/test-dt-brief.sh
           ./scripts/test-dt-guardrails.sh
