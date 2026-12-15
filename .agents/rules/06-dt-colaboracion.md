@@ -1,6 +1,7 @@
 ---
-description: Colaboración multiusuario — sesión solo con /yo, identidad obligatoria en conversación
-alwaysApply: true
+description: OBLIGATORIO en commit, push, /guardar o publicar el DT — sesión /yo, roster, publish gate
+globs: ".git/**, vitals/config/roster.yaml, vitals/config/collaboration.yaml"
+alwaysApply: false
 ---
 
 # Colaboración DT (sesión e identidad)

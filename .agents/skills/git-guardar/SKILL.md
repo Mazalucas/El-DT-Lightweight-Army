@@ -71,11 +71,12 @@ Corré `./scripts/dt-publish-gate.sh`. El exit es una decisión. Leé la línea 
 
 ## Flujo (ambos modos)
 
-1. `git status` — si **no hay cambios** (salvo archivos excluidos) → **detener** sin bump.
+1. **Verificación** — corré el ciclo (`/listo` / `verification-loop.md`) salvo que exista `vitals/ops/verification-last.yaml` con `result: ok` y el mismo `diff_hash` que el comando de `verification-loop.md`. Si hay FAIL o el hash no coincide, repetí la verificación. Si hay FAIL, preguntá antes de seguir (Fácil primero: una frase + botones).
+2. `git status` — si **no hay cambios** (salvo archivos excluidos) → **detener** sin bump.
    - Si los únicos cambios versionables son coordinación de agentes (`vitals/work/inbox/**` salvo `draft-*`, y opcionalmente `vitals/config/roster.yaml` o `vitals/pulse/**` solo por inbox) → **no** sigas este flujo con bump. Usá `./scripts/dt-agent.sh sync --message "chore(inbox): …"` (trailer `DT-Member`). Sin tag ni CHANGELOG de producto.
-2. **Gate** — `./scripts/dt-publish-gate.sh`. Aplicá la tabla de arriba antes de tocar `VERSION`.
-3. `git reset HEAD vitals/ops/session.yaml vitals/ops/canonical-checkout.yaml vitals/ops/collaboration.local.yaml vitals/ops/context-profile.yaml vitals/ops/modos.yaml .cursor/rules/99-perfil-local.mdc .claude/rules/99-perfil-local.md .agents/rules/99-perfil-local.md` si quedaron staged. En gate **0**, tampoco stagees `roster.yaml` si `team` no está vacío, ni `vitals/work/inbox/`, ni `vitals/config/collaboration.yaml`.
-4. **Resolver VERSION del producto** (consumer: nunca la del DT):
+3. **Gate** — `./scripts/dt-publish-gate.sh`. Aplicá la tabla de arriba antes de tocar `VERSION`.
+4. `git reset HEAD vitals/ops/session.yaml vitals/ops/canonical-checkout.yaml vitals/ops/collaboration.local.yaml vitals/ops/context-profile.yaml vitals/ops/modos.yaml .cursor/rules/99-perfil-local.mdc .claude/rules/99-perfil-local.md .agents/rules/99-perfil-local.md` si quedaron staged. En gate **0**, tampoco stagees `roster.yaml` si `team` no está vacío, ni `vitals/work/inbox/`, ni `vitals/config/collaboration.yaml`.
+5. **Resolver VERSION del producto** (consumer: nunca la del DT):
 
    ```bash
    ./scripts/project-resolve-version.sh
@@ -84,18 +85,18 @@ Corré `./scripts/dt-publish-gate.sh`. El exit es una decisión. Leé la línea 
    - `DT_VERSION_ACTION=keep` → hay semver de producto; seguí al dígito y bump.
    - `DT_VERSION_ACTION=initial` → proyecto nuevo; `VERSION` ya es `0.1.0` (o `initial_semver`). **No** incrementes. Marcá `initialized: true` y, si `auto_bump` era `none`, pasalo a `classify`. Sync, commit y tag de esa versión inicial.
    - `DT_VERSION_ACTION=unchanged` → `VERSION` ya era la del producto; seguí al dígito y bump (salvo `auto_bump: none`).
-5. **Elegir el dígito** (ver abajo) y bumpear, salvo acción `initial` o `auto_bump: none`:
+6. **Elegir el dígito** (ver abajo) y bumpear, salvo acción `initial` o `auto_bump: none`:
 
    ```bash
    ./scripts/project-bump-version.sh patch   # o minor, o major
    ```
 
-6. **`./scripts/project-sync-version.sh`** — README y `package.json` del **producto**. En consumer **no** toques `framework_version` (el script lo saltea). En canónico sí alinea `framework_version` con `VERSION`.
-7. **Novedades** — si hubo bump o versión inicial, agregá al tope de `CHANGELOG.md` la entrada `## [X.Y.Z] - fecha` con lo que quien ya usa el proyecto puede hacer ahora. En el README, «Qué trae» queda solo con esa versión y el enlace al historial. Las notas salen del diff. No inventes releases que no se taguearon. Si no hubo bump, no toques el changelog.
+7. **`./scripts/project-sync-version.sh`** — README y `package.json` del **producto**. En consumer **no** toques `framework_version` (el script lo saltea). En canónico sí alinea `framework_version` con `VERSION`.
+8. **Novedades** — si hubo bump o versión inicial, agregá al tope de `CHANGELOG.md` la entrada `## [X.Y.Z] - fecha` con lo que quien ya usa el proyecto puede hacer ahora. En el README, «Qué trae» queda solo con esa versión y el enlace al historial. Las notas salen del diff. No inventes releases que no se taguearon. Si no hubo bump, no toques el changelog.
 7b. **Pulse (si hubo bump)** — crear `vitals/pulse/entries/YYYY-MM-DD-dt-YYYYMMDD-NNN.md` (formato en `vitals/specs/protocolo-vitals-ia.md`; plantilla `entries/_plantilla.md`; resumen de 2–3 líneas salido del diff). **`mode: canonical`:** la entry es **local** (no se stagea; `canonical-publish.yaml` la marca privada) y en `vitals/pulse/current.md` solo se actualiza `Versión template: X.Y.Z`. **Consumer:** opcional; actualizá también el último `pulse_id` y el resumen. `dt-doctor` solo avisa.
-8. Stage selectivo + archivos tocados por resolve/bump/sync (`VERSION`, README, `CHANGELOG.md`, pulse —en canónico solo `current.md`—, etc.).
-9. `./scripts/dt-doctor.sh` — corregir ERRORES.
-10. **Commit** — primera línea **siempre** con la versión **nueva**.
+9. Stage selectivo + archivos tocados por resolve/bump/sync (`VERSION`, README, `CHANGELOG.md`, pulse —en canónico solo `current.md`—, etc.).
+10. `./scripts/dt-doctor.sh` — corregir ERRORES.
+11. **Commit** — primera línea **siempre** con la versión **nueva**.
 
    Gate **0** (remoto oficial). Sin nombre de operador: quien clona el framework no tiene que ver la sesión.
 
@@ -118,15 +119,15 @@ Corré `./scripts/dt-publish-gate.sh`. El exit es una decisión. Leé la línea 
 
    El hook `prepare-commit-msg` (lo instala `/yo` y `install-hook`) agrega `DT-Member` en cualquier commit si hay sesión y **no** es checkout oficial. Escribí el trailer igual: si ya está, el hook no lo duplica. Sin `operator.id`, no commitees: pedí `/yo`.
 
-11. `git push origin HEAD` — solo si el gate salió **0** o **10**. Sin `--force` en main/master. Si el remoto rechaza por permisos, pará: ese remoto no es de este checkout. No pidas acceso ni reintentes contra el DT oficial.
-12. **Tag** tras push OK, cuando hubo bump o reset inicial. En gate **20**, no corras el tag con `--push`:
+12. `git push origin HEAD` — solo si el gate salió **0** o **10**. Sin `--force` en main/master. Si el remoto rechaza por permisos, pará: ese remoto no es de este checkout. No pidas acceso ni reintentes contra el DT oficial.
+13. **Tag** tras push OK, cuando hubo bump o reset inicial. En gate **20**, no corras el tag con `--push`:
 
    ```bash
    ./scripts/dt-tag-version.sh --push --message "Release v$(cat VERSION)"
    ```
 
    Tras bump, el tag debe ser nuevo. Si falla (tag en otro commit sin bump previo) → reportar error.
-13. **GitHub Release** — tras el tag en `origin`, publicá la entrada nueva:
+14. **GitHub Release** — tras el tag en `origin`, publicá la entrada nueva:
 
    ```bash
    ./scripts/dt-publish-github-release.sh

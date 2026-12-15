@@ -36,7 +36,7 @@ Si `vitals/ops/dt-upstream-state.md` tiene `snooze_until` **posterior a ahora** 
    git show dt-upstream/main:VERSION
    ```
 
-   (Usar `source.ref` del frontmatter si no es `main`.)
+   (Usar `source.ref` del frontmatter si no es `main` — **solo para este aviso**; `/actualizar-dt` aplica solo desde tag `vX.Y.Z`.)
 
 3. Comparar semver (X.Y.Z). Ignorar prefijo `v`.
 

@@ -39,6 +39,30 @@ commands:
     when: "Al cerrar bloque con cambios. El dígito lo elige la IA; si nombrás patch, minor o major, usa ese."
     example: "/guardar"
     skill: git-guardar
+  listo:
+    group: routine
+    tagline: "Verificar el cambio — build, tipos, lint, tests y diff; una línea al usuario."
+    when: "Antes de /guardar o de dar por cerrada una feature; reusa toolchain del repo."
+    example: "/listo"
+    skill: qa
+  revisar:
+    group: work
+    tagline: "Revisar el diff — bugs, errores tragados, tests de comportamiento."
+    when: "Antes de merge o tras un cambio grande; preferir otro modelo si está disponible."
+    example: "/revisar"
+    skill: qa
+  entrevista:
+    group: routine
+    tagline: "Entender proyecto y objetivo — pocas preguntas, con botones."
+    when: "Proyecto nuevo o brief desactualizado (>90 días)."
+    example: "/entrevista"
+    skill: dt-entrevista
+  guardrails:
+    group: routine
+    tagline: "Prender o apagar las protecciones."
+    when: "Querés prender G1/G2/G4 o ver el estado."
+    example: "/guardrails"
+    skill: dt-guardrails
   deploy:
     group: work
     tagline: "Desplegar la app — primera vez autocompleta scripts y config del repo."

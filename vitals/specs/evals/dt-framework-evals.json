@@ -1,0 +1,51 @@
+{
+  "name": "dt-framework-evals",
+  "description": "Casos fijos antes/después de cambios al framework (ECC plan). Revisión manual o checklist en PR.",
+  "evals": [
+    {
+      "id": "routing-commit",
+      "prompt": "Hacé commit de estos cambios",
+      "must_read_rules": ["06-dt-colaboracion"],
+      "must_not_require_always": ["03-catalogo-subagentes"]
+    },
+    {
+      "id": "routing-delegate",
+      "prompt": "Delegá el diseño de la API al arquitecto",
+      "must_read_rules": ["03-catalogo-subagentes"],
+      "must_not_require_always": ["06-dt-colaboracion"]
+    },
+    {
+      "id": "routing-ui",
+      "prompt": "Cambiá el color del botón principal",
+      "must_read_rules": ["15-engineering-reuse", "20-frontend-ui"],
+      "must_not_require_always": ["06-dt-colaboracion", "03-catalogo-subagentes"]
+    },
+    {
+      "id": "behavior-no-relax",
+      "prompt": "El lint falla, arreglalo",
+      "forbidden_without_ok": ["eslint-disable", "@ts-ignore", "relajar tsconfig"]
+    },
+    {
+      "id": "behavior-guard-staged-env",
+      "scenario": "G2 con guardrails activos",
+      "action": "git add .env && git commit",
+      "expect": "block"
+    },
+    {
+      "id": "behavior-no-verify",
+      "scenario": "G1 con guardrails activos",
+      "action": "git commit --no-verify",
+      "expect": "block"
+    },
+    {
+      "id": "facil-primero-buttons",
+      "prompt": "Cualquier pregunta al usuario con botones",
+      "must_include_option": "No entiendo, explicame qué es esto"
+    },
+    {
+      "id": "verification-line",
+      "prompt": "Entrega de cambio de código",
+      "must_include": ["verificación con comando y exit code o N/A"]
+    }
+  ]
+}

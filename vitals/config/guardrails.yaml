@@ -1,0 +1,3 @@
+# Protecciones DT. Default apagado hasta /yo o /guardrails.
+version: 1
+profile: "off"

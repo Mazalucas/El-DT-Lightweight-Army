@@ -6,6 +6,19 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
+
+## [2.1.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.1.0) - 2026-12-15
+
+Minor. Protecciones para que la IA no suba claves ni borre de más, y una forma corta de cerrar el trabajo verificado. Quien ya usa El DT sigue igual: las protecciones arrancan apagadas hasta `/guardrails`.
+
+- **Protecciones:** `/guardrails` prende o apaga. Frenan un commit que saltea los controles (`--no-verify`, `-n`, `HUSKY=0`), archivos locales (también si los renombrás a `.env`) y claves (OpenAI, AWS, GitHub, Stripe, Slack, llaves). Preguntan antes de `rm -rf`, un push forzado o que borra una rama, `git checkout -- .`, `git restore .`, vaciar el stash, `find -delete`, un `DROP`/`TRUNCATE` y `firebase deploy` sin `--only`.
+- **Verificación:** `/listo` corre el ciclo y `/revisar` lo deja escrito.
+- **Contexto:** `/entrevista` guarda de qué va el proyecto en `vitals/charter/proyecto.md`.
+- **Reglas:** el núcleo que siempre se lee pesa menos. El mapa dice qué regla abrir según la tarea.
+- **CI:** el doctor y los tests de protecciones corren en GitHub. El release trae `SHA256SUMS`.
+
+Detalle: [guardrails](docs/03_reference/guardrails.md) · [verificación](docs/03_reference/verificacion.md).
+
 ## [2.0.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.0.0) - 2026-12-10
 
 Major. El framework ya no trae Gmail, Drive ni Calendar. Quien clona sigue armando su proyecto. Quien publicaba el DT desde el checkout oficial sigue igual.

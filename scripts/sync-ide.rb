@@ -295,6 +295,22 @@ def atelier_claude_hooks
   }
 end
 
+def emit_cursor_hooks
+  hooks = { "version" => 1, "hooks" => { "preToolUse" => [] } }
+  if File.exist?(File.join(ROOT, ATELIER_LAUNCHER))
+    hooks["hooks"]["preToolUse"] << {
+      "command" => "\"#{ATELIER_LAUNCHER}\" hook-before-edit",
+      "timeout" => 5
+    }
+  end
+  shell_hook = {
+    "command" => "ruby scripts/dt-guardrails.rb hook cursor-shell",
+    "timeout" => 5
+  }
+  hooks["hooks"]["beforeShellExecution"] = [shell_hook]
+  write_file(File.join(ROOT, ".cursor/hooks.json"), JSON.pretty_generate(hooks) + "\n")
+end
+
 def emit_settings(cfg)
   return unless cfg["settings"]
 
@@ -302,9 +318,21 @@ def emit_settings(cfg)
     "_generated_by" => "scripts/sync-ide",
     "_note" => "El DT — entrada canónica en AGENTS.md; reglas en .claude/rules/, skills en .claude/skills/, commands en .claude/commands/."
   }
+  hook_list = []
   if cfg["atelier_hook"] && File.exist?(File.join(ROOT, ATELIER_LAUNCHER))
     data["hooks"] = atelier_claude_hooks
+    hook_list = data["hooks"]
   end
+  pre = {
+    "matcher" => "Bash",
+    "hooks" => [{
+      "type" => "command",
+      "command" => "ruby \"${CLAUDE_PROJECT_DIR}\"/scripts/dt-guardrails.rb hook claude",
+      "timeout" => 5
+    }]
+  }
+  data["hooks"] ||= {}
+  data["hooks"]["PreToolUse"] = Array(data["hooks"]["PreToolUse"]) + [pre]
   write_file(File.join(ROOT, cfg["settings"]), JSON.pretty_generate(data) + "\n")
 end
 
@@ -313,6 +341,7 @@ TARGETS.each do |name, cfg|
   next unless cfg["enabled"]
 
   puts "→ target: #{name} (#{cfg['label']})"
+  emit_cursor_hooks if name == "cursor"
   emit_rules(cfg)
   emit_skills(cfg)
   emit_commands(cfg)

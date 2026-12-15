@@ -17,14 +17,15 @@ rules:
     globs: "docs/**"
     alwaysApply: false
   - stem: 03-catalogo-subagentes
-    description: "Catálogo de subagentes - Qué existen y cuándo invocarlos"
-    alwaysApply: true
+    description: "OBLIGATORIO al delegar a un especialista (Task/subagente) — catálogo de roles y prompt de delegación"
+    alwaysApply: false
   - stem: 05-multi-project-git
     description: "OBLIGATORIO si hay varios git roots o vitals/workspace.yaml — resolver project_id antes de Git o commits"
     alwaysApply: false
   - stem: 06-dt-colaboracion
-    description: "Colaboración multiusuario — sesión solo con /yo, identidad obligatoria en conversación"
-    alwaysApply: true
+    description: "OBLIGATORIO en commit, push, /guardar o publicar el DT — sesión /yo, roster, publish gate"
+    alwaysApply: false
+    globs: ".git/**, vitals/config/roster.yaml, vitals/config/collaboration.yaml"
   - stem: 31-agent-inbox
     description: "OBLIGATORIO con inbox de agentes, roster kind:agent o dt-agent — contrato, sync, on-behalf del owner"
     globs: "vitals/work/inbox/**, vitals/config/roster.yaml, scripts/dt-agent*"
@@ -63,6 +64,6 @@ rules:
     globs: "**/.github/workflows/**, **/Dockerfile*, **/docker-compose*, **/terraform/**, **/firebase.json, **/cloudbuild*"
     alwaysApply: false
   - stem: 90-seguridad-secrets
-    description: "Seguridad y manejo de secrets - nunca hardcodear credenciales"
+    description: "OBLIGATORIO al tocar secretos, .env, credentials o config sensible"
     globs: "**/.env*, **/config/**/*, **/*secrets*, **/*credentials*"
     alwaysApply: false

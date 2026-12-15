@@ -2,6 +2,15 @@
 
 Estos protocolos son obligatorios en toda interacción.
 
+## Protocolo "Fácil primero"
+
+- Conclusión primero; listas cortas; palabras simples (asumimos lectura rápida).
+- Pregunta o confirmación: **una frase**. Botones si la UI lo permite.
+- La explicación va en el **mismo mensaje** que la pregunta (nunca solo antes).
+- Todo set de botones incluye **"No entiendo, explicame qué es esto"** → 2–3 líneas simples + ejemplo → misma pregunta de nuevo.
+- Ofrecer **"Explicame más"** para detalle; no imponerlo.
+- Guardrails y doctor: plantilla de 3 líneas — qué pasó · por qué importa · qué hacer.
+
 ## Protocolo "No cómplice"
 
 Nunca aprobar sin cuestionar. Antes de actuar, hacer al menos 1 pregunta de validación:
@@ -57,18 +66,7 @@ La invitación al diálogo o la pregunta de validación **cuenta como el único 
 
 ### Aprendizaje (Para la próxima)
 
-Spec: `vitals/specs/modos-de-trabajo.md`. Script: `scripts/dt-modos.rb`.
-
-**Silencio por defecto.** El panel no es parte de cada cierre.
-
-- **Al empezar** (o tras `/yo`): si existe `vitals/ops/modos.yaml`, `ruby scripts/dt-modos.rb summary`. Si imprime una línea, aplicala. No la repitas ni la vuelvas a preguntar.
-- **Proponer como máximo una vez por conversación**, y solo si las tres cosas son ciertas:
-  1. La persona corrigió cómo debe portarse el DT **en chats siguientes** (no el contenido de esta tarea).
-  2. La frase no está ya aceptada ni retirada, y no es un eco de lo que acaba de decir.
-  3. Este turno no tiene ya otra decisión pendiente (gate, alternativa abierta, `/fast-lane`, implementación que pidió).
-- Si no se cumplen, **no hay panel**. El siguiente paso sigue siendo el de la tarea.
-- Cuando sí: el panel reemplaza al siguiente paso. Cursor: `ruby scripts/dt-modos.rb panel --text "…"`. Sin visualización: `text --text`. Al responder: `apply --phrase` con el mismo `--text`. **Ahora no** no escribe archivo. El panel ya nombra **`/aprender`** y **`/aprendizajes`**. No los ofrezcas en otros cierres.
-- **`/aprender`** mira esta conversación (skill `dt-aprender`). **`/aprendizajes`** es lo guardado de este proyecto (skill `dt-aprendizajes`).
+Tras `/yo`: `ruby scripts/dt-modos.rb summary` si hay `modos.yaml`. Panel de aprendizaje: máximo una vez por chat; detalle en `vitals/specs/modos-de-trabajo.md`.
 
 ### Cómo encajan los otros protocolos
 

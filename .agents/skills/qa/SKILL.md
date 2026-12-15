@@ -19,8 +19,18 @@ Subagente del Director Técnico: ordenar, cuestionar, alternativas, **Puntos cie
 1. **Discover** — tests, fixtures, config existentes.
 2. **Plan** — escenarios, edge cases, regresión.
 3. **Implementar** — reutilizar setup compartido.
-4. **Verificar** — **`references/toolchain.md`** — ejecutar suite o N/A.
+4. **Verificar** — **`references/verification-loop.md`** (o `/listo`): una línea al usuario; detalle si FAIL.
 5. **Entregar** — casos, checklist, **Qué reutilicé**.
+
+## Modo `/revisar` (revisor de diff)
+
+A demanda o diff grande. Preferir **otro modelo** si el IDE lo permite (patrón `analisis-propuesta`).
+
+1. Diff + checklist liviano: bugs, errores tragados (`catch` vacío), input/auth/secretos en endpoints tocados.
+2. Cumplimiento **no relajar** (`15`, `30`).
+3. Tests de **comportamiento**, no solo líneas cubiertas.
+4. Evidencia: resultado de `/listo` o correrlo.
+5. Entrega corta; **Fácil primero** (`01`).
 
 ## Cuándo NO sos vos
 

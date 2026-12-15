@@ -3,7 +3,7 @@
 # Convención id: DOC-<DOMINIO>-<NNN> — ver id-registry.md
 
 version: 1
-updated: "2026-12-10"
+updated: "2026-12-15"
 documents:
   - id: DOC-ARCH-002
     title: "Arquitectura de la capacidad Atelier"
@@ -180,6 +180,11 @@ documents:
     path: 02_guides/README.md
     type: overview
     tags: [guides]
+  - id: DOC-OV-011
+    title: "Decisión ECC hacia El DT"
+    path: 00_overview/decision-ecc-dt.md
+    type: overview
+    tags: [ecc, research, framework]
   - id: DOC-REF-001
     title: "Referencia — sesión local y roster"
     path: 03_reference/dt-session-roster.md
@@ -240,3 +245,23 @@ documents:
     path: 03_reference/auditoria-legal.md
     type: reference
     tags: [legal, privacy, compliance, audit, rgpd]
+  - id: DOC-REF-020
+    title: "Guardrails DT"
+    path: 03_reference/guardrails.md
+    type: reference
+    tags: [security, guardrails, ecc]
+  - id: DOC-REF-021
+    title: "Verificación de cambios"
+    path: 03_reference/verificacion.md
+    type: reference
+    tags: [qa, verification]
+  - id: DOC-REF-022
+    title: "Entrevista de contexto"
+    path: 03_reference/entrevista.md
+    type: reference
+    tags: [onboarding, context]
+  - id: DOC-REF-023
+    title: "ECC vs DT — comparativa de agentes"
+    path: 03_reference/ecc-comparativa-agentes.md
+    type: reference
+    tags: [ecc, agents, research]

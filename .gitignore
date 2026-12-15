@@ -41,6 +41,10 @@ vitals/ops/canonical-checkout.yaml
 vitals/ops/collaboration.local.yaml
 vitals/ops/context-profile.yaml
 vitals/ops/modos.yaml
+vitals/ops/guardrails.local.yaml
+vitals/ops/verification-last.yaml
+vitals/ops/perfil-operador.yaml
+vitals/charter/proyecto.local.md
 .cursor/settings.json
 .cursor/rules/99-perfil-local.mdc
 .claude/rules/99-perfil-local.md

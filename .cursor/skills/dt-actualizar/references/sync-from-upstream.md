@@ -14,6 +14,10 @@ Manifiesto de paths: [`sync-paths.md`](sync-paths.md).
 
 Versión indicada por el usuario o la detectada en Fase B de `/actualizar` (`framework_version` remota). Formato tag: `vX.Y.Z`.
 
+**Solo tags:** antes de aplicar, `git fetch dt-upstream tag vX.Y.Z` debe existir. Si la novedad está solo en una rama (`ref: main` en `dt-upstream.md` avisa; no aplica desde rama). Si el Release publica `SHA256SUMS`, mostrá el enlace; la apply sigue siendo por Git, no por tarball.
+
+Tras apply, actualizá `vitals/ops/dt-upstream-state.md` con el tag y `git rev-parse dt-upstream/vX.Y.Z^{commit}`.
+
 ## 2. Dry-run (obligatorio)
 
 ```bash

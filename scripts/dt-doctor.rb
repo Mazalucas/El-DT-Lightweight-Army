@@ -19,6 +19,8 @@ require "date"
 require "time"
 require "open3"
 require_relative "project-version"
+require_relative "lib/dt_hygiene"
+require_relative "lib/dt_guardrails_common"
 
 ROOT = File.expand_path("..", __dir__)
 DOCS = File.join(ROOT, "docs")
@@ -655,6 +657,106 @@ rescue StandardError => e
   warn_("commands-orphan", e.message)
 end
 
+def check_core_rules_size
+  map_path = File.join(ROOT, "vitals/config/rule-reading-map.yaml")
+  max_bytes = 8192
+  if File.exist?(map_path)
+    m = YAML.safe_load(File.read(map_path), permitted_classes: [Date, Time]) || {}
+    max_bytes = m["always_apply_max_bytes"].to_i if m["always_apply_max_bytes"].to_i.positive?
+  end
+  manifest = YAML.safe_load(File.read(File.join(ROOT, "vitals/config/rules-manifest.yaml")), permitted_classes: [Date, Time]) || {}
+  total = 0
+  (manifest["rules"] || []).each do |rule|
+    next unless rule["alwaysApply"]
+
+    body_path = File.join(ROOT, "vitals/specs/rule-bodies", "#{rule['stem']}.body.md")
+    next unless File.exist?(body_path)
+
+    total += File.size(body_path)
+  end
+  warn_("core-size", "núcleo alwaysApply #{total} bytes (tope #{max_bytes})") if total > max_bytes
+  say "  OK  core-size (#{total}/#{max_bytes})" if total <= max_bytes && !QUIET
+rescue StandardError => e
+  warn_("core-size", e.message)
+end
+
+def canonical_strict_hygiene?
+  File.exist?(File.join(ROOT, "vitals/ops/canonical-checkout.yaml"))
+end
+
+def check_hygiene
+  strict = canonical_strict_hygiene?
+  DtHygiene.check_h1_unicode(method(:err))
+  DtHygiene.check_h2_paths(method(:warn_), method(:err), strict: strict)
+  DtHygiene.check_h3_identity(method(:warn_), method(:err), strict: strict)
+  DtHygiene.check_h4_secrets(method(:err))
+  DtHygiene.check_h5_dangerous(method(:warn_))
+  DtHygiene.check_h6_sync(method(:err))
+  DtHygiene.check_hooks_paths(method(:err))
+  DtHygiene.check_tracked_local(method(:err))
+  status = Open3.capture2("ruby", File.join(ROOT, "scripts/dt-guardrails.rb"), "status")[0].strip
+  say "  OK  #{status}" unless QUIET
+rescue StandardError => e
+  warn_("hygiene", e.message)
+end
+
+def check_guardrails_pre_commit
+  return unless protections_on?
+
+  prof, = effective_guardrails_state
+  return unless prof == "on"
+  return if DtGuardrailsCommon.pre_commit_has_dt?(ROOT)
+
+  warn_("guardrails",
+        "protecciones on pero falta pre-commit del DT; corré ruby scripts/dt-guardrails.rb install-pre-commit o agregá la línea del hook")
+rescue StandardError => e
+  warn_("guardrails", e.message)
+end
+
+def effective_guardrails_state
+  path_local = File.join(ROOT, "vitals/ops/guardrails.local.yaml")
+  path_cfg = File.join(ROOT, "vitals/config/guardrails.yaml")
+  data = {}
+  if File.exist?(path_local)
+    data = YAML.safe_load(File.read(path_local)) || {}
+    return [data["profile"].to_s.strip.downcase, "local"] unless data["profile"].to_s.strip.empty?
+  end
+  data = YAML.safe_load(File.read(path_cfg)) || {} if File.exist?(path_cfg)
+  [data["profile"].to_s.strip.downcase, "proyecto"]
+end
+
+def protections_on?
+  %w[on standard].include?(effective_guardrails_state[0])
+end
+
+def check_brief_freshness
+  path = File.join(ROOT, "vitals/charter/proyecto.md")
+  return unless File.exist?(path)
+
+  age = (Time.now - File.mtime(path)) / 86_400
+  warn_("brief", "proyecto.md sin actualizar hace #{age.round} días; /entrevista") if age > 90
+end
+
+def check_rule_reading_map
+  map_path = File.join(ROOT, "vitals/config/rule-reading-map.yaml")
+  return unless File.exist?(map_path)
+
+  m = YAML.safe_load(File.read(map_path), permitted_classes: [Date, Time]) || {}
+  mapped = (m["map"] || []).flat_map { |e| e["stems"] || [] }.uniq
+  manifest = YAML.safe_load(File.read(File.join(ROOT, "vitals/config/rules-manifest.yaml")), permitted_classes: [Date, Time]) || {}
+  on_demand = (manifest["rules"] || []).reject { |r| r["alwaysApply"] }.map { |r| r["stem"] }
+  on_demand.each do |stem|
+    warn_("reading-map", "#{stem} no está en rule-reading-map.yaml") unless mapped.include?(stem)
+    rule = (manifest["rules"] || []).find { |r| r["stem"] == stem }
+    next unless rule
+
+    desc = rule["description"].to_s
+    warn_("reading-map", "#{stem}: description sin disparador OBLIGATORIO/al crear") unless desc.match?(/OBLIGATORIO|Convenciones/i)
+  end
+rescue StandardError => e
+  warn_("reading-map", e.message)
+end
+
 # --- run ---
 say "dt-doctor — verificación de orden (#{Time.now.strftime('%H:%M:%S')})"
 check_frontmatter
@@ -670,6 +772,11 @@ check_agent_inbox
 check_pulse_freshness
 check_pulse_private
 check_orphan_commands
+check_core_rules_size
+check_rule_reading_map
+check_hygiene
+check_guardrails_pre_commit
+check_brief_freshness
 
 unless QUIET
   if @errors.empty? && @warns.empty?

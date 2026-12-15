@@ -6,6 +6,12 @@
         "command": "\"tools/atelier/generated/scripts/impeccable\" hook-before-edit",
         "timeout": 5
       }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "ruby scripts/dt-guardrails.rb hook cursor-shell",
+        "timeout": 5
+      }
     ]
   }
 }

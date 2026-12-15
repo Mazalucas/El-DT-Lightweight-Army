@@ -16,7 +16,7 @@ Plantilla: [`vitals/config/dt-upstream.example.md`](../config/dt-upstream.exampl
 | `mode` | `consumer` \| `canonical` | `canonical` = repo plantilla; omitir Fase B de `/actualizar` |
 | `framework_version` | semver string | Última versión DT incorporada. Tras `/bootstrap` vive aquí (no en `VERSION` raíz del proyecto). `/guardar` del producto nunca la copia ni la pisa. |
 | `source.remote` | nombre Git | Default: `dt-upstream` |
-| `source.ref` | rama | Fallback si no hay tags (`main`) |
+| `source.ref` | rama | Solo para **avisar** novedades en Fase B (`/actualizar`); **apply** exige tag `vX.Y.Z` |
 | `preserve_paths` | lista paths | Docs/archivos locales que `/actualizar-dt` no sobrescribe |
 
 ## Remote Git

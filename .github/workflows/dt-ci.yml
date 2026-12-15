@@ -1,0 +1,28 @@
+name: DT CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.3"
+      - name: dt-doctor
+        run: ./scripts/dt-doctor.sh
+      - name: sync-ide check
+        run: ruby scripts/sync-ide.rb --check
+      - name: tests
+        run: |
+          ./scripts/test-ruby-utf8-locale.sh
+          ./scripts/test-project-version-isolation.sh
+          ./scripts/test-dt-agent.sh
+          ./scripts/test-dt-guardrails.sh

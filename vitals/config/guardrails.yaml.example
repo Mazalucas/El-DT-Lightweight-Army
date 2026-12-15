@@ -1,0 +1,4 @@
+# Copiá o usá /guardrails. En checkout oficial solo vitals/ops/guardrails.local.yaml.
+version: 1
+profile: "off"
+# profile: "on"   # activa G1–G5 con modos fijos (frena / avisa / pregunta)

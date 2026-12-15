@@ -23,7 +23,7 @@ Detalle: `references/reuse-hierarchy.md`.
 
 ## Pipeline obligatorio
 
-1. **Discover** — `references/discover-before-create.md` por capa (backend, UI, infra, tests, Remotion).
+1. **Discover** — repo + **search-first** (paquete/MCP/skill; instalar → `dt-revisar-instalacion`). Hechos concretos (imports, tests, cita del usuario). `references/discover-before-create.md` por capa.
 2. **Decidir** — extender vs componer vs crear (`references/reuse-hierarchy.md`).
 3. **Implementar** — diff mínimo; match convenciones del repo.
 4. **Entregar** — `references/deliverable-template.md` (sección **Qué reutilicé**).

@@ -1,0 +1,27 @@
+# Mapa de lectura de reglas DT — toda regla a demanda debe figurar aquí.
+# El núcleo (alwaysApply) enlaza esta tabla; dt-doctor valida cobertura.
+version: 1
+map:
+  - stems: ["15-engineering-reuse", "10-arquitectura-backend", "20-frontend-ui", "30-testing"]
+    cuando: "Escribir o modificar código"
+  - stems: ["02-documentacion", "07-orden-continuo"]
+    cuando: "Crear o editar docs/, reglas, skills o vitals/"
+  - stems: ["03-catalogo-subagentes"]
+    cuando: "Delegar a un especialista (Task/subagente)"
+  - stems: ["06-dt-colaboracion"]
+    cuando: "Commit, push, /guardar o publicar el DT"
+  - stems: ["31-agent-inbox"]
+    cuando: "Inbox de agentes, roster kind:agent o dt-agent"
+  - stems: ["05-multi-project-git"]
+    cuando: "Varios git roots o vitals/workspace.yaml"
+  - stems: ["08-stack-web-default"]
+    cuando: "App web, MVP, API o deploy"
+  - stems: ["16-numeric-grounding"]
+    cuando: "Planillas, CSV, totales o reportes"
+  - stems: ["17-canvas-first"]
+    cuando: "Auditorías, planes grandes o tablas/charts"
+  - stems: ["40-devops"]
+    cuando: "CI/CD, Docker, terraform, firebase.json"
+  - stems: ["90-seguridad-secrets"]
+    cuando: "Secretos, .env, credentials o config sensible"
+always_apply_max_bytes: 8192

@@ -1,5 +1,5 @@
 ---
-description: Seguridad y manejo de secrets - nunca hardcodear credenciales
+description: OBLIGATORIO al tocar secretos, .env, credentials o config sensible
 globs: "**/.env*, **/config/**/*, **/*secrets*, **/*credentials*"
 alwaysApply: false
 ---

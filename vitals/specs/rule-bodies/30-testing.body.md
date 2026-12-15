@@ -39,3 +39,11 @@ Regla transversal: `15-engineering-reuse` · skill `qa` · `DOC-REF-006`.
 - **Fixtures y factories compartidos** — no duplicar setup por archivo
 - **Un helper por concepto** — extender mocks existentes
 - **Ejecutar suite del repo** cuando exista toolchain (skill `qa/references/toolchain.md`)
+
+## No relajar para “pasar” tests
+
+Sin OK explícito: no `.skip`/`.only`/borrar tests que fallan; no bajar umbrales de cobertura en config. Pedir OK y documentar si no hay alternativa.
+
+## Verificación
+
+Antes de entregar cambios de código: ciclo en `qa/references/verification-loop.md` o command `/listo`.

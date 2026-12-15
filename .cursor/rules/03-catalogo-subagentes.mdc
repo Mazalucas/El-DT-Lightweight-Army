@@ -1,6 +1,6 @@
 ---
-description: Catálogo de subagentes - Qué existen y cuándo invocarlos
-alwaysApply: true
+description: OBLIGATORIO al delegar a un especialista (Task/subagente) — catálogo de roles y prompt de delegación
+alwaysApply: false
 ---
 
 # Catálogo de Subagentes

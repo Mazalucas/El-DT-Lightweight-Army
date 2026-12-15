@@ -322,6 +322,7 @@ module DtCanonicalPublish
     File.chmod(0o755, dest)
     warn "dt-canonical-publish: pre-push instalado en #{dest}" if changed
     install_author_hook!(dir)
+    install_guardrails_pre_commit!(dir)
     dest
   rescue StandardError => e
     warn "dt-canonical-publish: no pude instalar pre-push (#{e.message})"
@@ -337,6 +338,30 @@ module DtCanonicalPublish
       root="$(git rev-parse --show-toplevel)"
       exec "$root/scripts/dt-stamp-author.sh" "$@"
     SH
+  end
+
+  GUARDRAILS_HOOK_MARKER = "dt-guardrails-pre-commit"
+
+  def install_guardrails_pre_commit!(dir)
+    dest = File.join(dir, "pre-commit")
+    body = <<~SH
+      #!/usr/bin/env bash
+      # #{GUARDRAILS_HOOK_MARKER}
+      root="$(git rev-parse --show-toplevel)"
+      exec ruby "$root/scripts/dt-guardrails.rb" git pre-commit
+    SH
+    if File.exist?(dest) && !File.read(dest).include?(GUARDRAILS_HOOK_MARKER) && !File.read(dest).include?("dt-guardrails")
+      warn "dt-canonical-publish: pre-commit ya existe; no lo pisé (guardrails)"
+      return nil
+    end
+    changed = !File.exist?(dest) || File.read(dest) != body
+    File.write(dest, body)
+    File.chmod(0o755, dest)
+    warn "dt-canonical-publish: pre-commit guardrails en #{dest}" if changed
+    dest
+  rescue StandardError => e
+    warn "dt-canonical-publish: pre-commit guardrails (#{e.message})"
+    nil
   end
 
   def install_author_hook!(dir)

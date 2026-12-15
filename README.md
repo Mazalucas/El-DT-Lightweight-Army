@@ -3,7 +3,7 @@
 # El DT — Director de proyecto con IA
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-**v2.0.0**
+**v2.1.0**
 
 Novedades de cada release: [CHANGELOG.md](CHANGELOG.md) · [GitHub Releases](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases)
 
@@ -26,7 +26,7 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ## Índice
 
-- [Qué trae v2.0.0](#que-trae)
+- [Qué trae v2.1.0](#que-trae)
 - [Novedades de cada release](CHANGELOG.md)
 - [Empezá acá](#empezá-acá)
 - [Ritual del día](#ritual-del-día)
@@ -38,16 +38,17 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ---
 
-## Qué trae v2.0.0 {#que-trae}
+## Qué trae v2.1.0 {#que-trae}
 
-El DT deja de traer Gmail, Drive y Calendar. Quien clona arma su proyecto, y puede guardar cómo quiere trabajar. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
+Protecciones para que la IA no suba claves ni borre de más, y una forma corta de cerrar el trabajo verificado. Siguen apagadas hasta que digas que sí en `/guardrails`. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
 
 | Tema | Qué cambia |
 |------|------------|
-| **Sin Google en el framework** | Salen `/drive`, `/gmail` y `/calendar`. Un conector se instala en el IDE, con el freno de instalación. |
-| **Clone** | Un nombre parecido al dueño no activa `/oficial`. La copia nueva es tu proyecto. |
-| **Marca** | La primera vez, brand guardian pide la marca y la deja en `docs/03_reference/marca.md`. |
-| **Aprender** | `/aprender` mira este chat. `/aprendizajes` es lo que el proyecto recuerda en esta PC. El panel **Para la próxima** casi no aparece. |
+| **Protecciones** | `/guardrails` prende o apaga. Frenan commits que saltean controles, archivos locales y claves. Preguntan antes de borrar en masa, un push forzado o un deploy de Firebase sin alcance. |
+| **Cierre** | `/listo` verifica. `/revisar` deja el resultado escrito. |
+| **Proyecto** | `/entrevista` guarda de qué va el trabajo en `vitals/charter/proyecto.md`. |
+| **Reglas** | El núcleo que siempre se lee es más corto. El mapa dice cuál abrir según la tarea. |
+
 ---
 
 ## Empezá acá

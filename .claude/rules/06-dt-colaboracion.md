@@ -1,3 +1,7 @@
+---
+paths: ".git/**, vitals/config/roster.yaml, vitals/config/collaboration.yaml"
+---
+
 # Colaboración DT (sesión e identidad)
 
 ## Identidad en conversación (obligatorio)
