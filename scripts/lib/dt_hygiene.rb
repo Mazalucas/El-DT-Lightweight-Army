@@ -159,6 +159,26 @@ module DtHygiene
     err.call("guardrails-hooks", e.message)
   end
 
+  # PowerShell 5.1 lee un .ps1 UTF-8 sin BOM como ANSI. Un byte > 127 dentro de
+  # un string (la raya UTF-8 termina en 0x94, comillas en cp1252) impide parsear.
+  def check_ps1_ascii(err)
+    versioned_rb_files.each do |rel|
+      next unless rel.end_with?(".ps1")
+
+      full = File.join(ROOT, rel)
+      next unless File.file?(full)
+
+      File.binread(full).each_line.with_index(1) do |line, n|
+        next unless line.bytes.any? { |b| b > 127 }
+
+        err.call("ps1-ascii", "#{rel}:#{n} tiene un caracter no ASCII. Dejalo en ASCII: PowerShell 5.1 puede no leer el script.")
+        break
+      end
+    end
+  rescue StandardError => e
+    err.call("ps1-ascii", e.message)
+  end
+
   def check_tracked_local(err)
     out, st = Open3.capture2("git", "-C", ROOT, "ls-files")
     return unless st.success?

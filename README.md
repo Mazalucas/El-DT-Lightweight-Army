@@ -3,7 +3,7 @@
 # El DT — Director de proyecto con IA
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-**v2.2.0**
+**v2.2.1**
 
 Novedades de cada release: [CHANGELOG.md](CHANGELOG.md) · [GitHub Releases](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases)
 
@@ -26,7 +26,7 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ## Índice
 
-- [Qué trae v2.2.0](#que-trae)
+- [Qué trae v2.2.1](#que-trae)
 - [Novedades de cada release](CHANGELOG.md)
 - [Empezá acá](#empezá-acá)
 - [Ritual del día](#ritual-del-día)
@@ -38,16 +38,15 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ---
 
-## Qué trae v2.2.0 {#que-trae}
+## Qué trae v2.2.1 {#que-trae}
 
-El DT distingue si usás el checkout para una app, un asistente, el cerebro de un proyecto o notas personales: **la calidad de la documentación es la misma**, cambia el estante por defecto. Lo personal no va a Git. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
+En Windows, el instalador corre en PowerShell 5.1 y `-Check` dice qué pasa cuando `python3` es el alias de la Microsoft Store. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
 
 | Tema | Qué cambia |
 |------|------------|
-| **`/yo`** | Pregunta el **uso del checkout** una sola vez si falta. Después lo ves en `/entrevista`. |
-| **Organización** | Regla `02` y `/ordenar` leen `uso` (`vitals/specs/checkout-uso.md`). |
-| **Privado** | Carpeta `vitals/work/inbox/{id}/private/` ignorada por Git y protegida por guardrails. |
-| **Scripts** | `dt-brief.rb` y tests en CI (`test-dt-brief.sh`). |
+| **Instalador** | `dt-install.ps1` es ASCII. Una raya dentro de un string ya no impide que PowerShell lea el archivo. |
+| **`-Check`** | Si `py -3` responde, el mensaje pide correr el script sin `-Check` para crear el atajo, o apagar el alias de la Store. |
+| **Doctor** | Avisa si un `.ps1` versionado vuelve a tener un carácter no ASCII. |
 
 ---
 

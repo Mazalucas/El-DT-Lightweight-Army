@@ -1,7 +1,7 @@
 ---
 version: 1
 mode: canonical
-framework_version: 2.2.0
+framework_version: 2.2.1
 source:
   remote: dt-upstream
   ref: main

@@ -7,6 +7,16 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
 
+## [2.2.1](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.2.1) - 2026-12-16
+
+Patch. En Windows PowerShell 5.1 el instalador se puede leer, y `-Check` explica cuando `python3` es el alias de la Microsoft Store.
+
+- **Instalador Windows:** `scripts/dt-install.ps1` queda en ASCII. PowerShell 5.1 lee UTF-8 sin BOM como ANSI, y una raya dentro de un string cortaba el archivo antes de correr.
+- **`-Check`:** si `py -3` responde y `python3` no, el mensaje dice que es el atajo de la Store y que hay que correr el script sin `-Check` para crear el atajo. Si el comando apunta a WindowsApps, indica dónde apagar el alias.
+- **Doctor:** un `.ps1` versionado con un carácter no ASCII es error. El próximo `/actualizar-dt` no puede reintroducir el corte.
+
+Detalle: [instalar el toolchain](docs/02_guides/instalar-toolchain-dt.md).
+
 ## [2.2.0](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.2.0) - 2026-12-15
 
 Minor. El DT pregunta **una vez** en `/yo` para qué usás el checkout (app, asistente, proyecto o vida) y ajusta el **estante por defecto** sin bajar la calidad de documentación. Lo sensible queda fuera de Git.

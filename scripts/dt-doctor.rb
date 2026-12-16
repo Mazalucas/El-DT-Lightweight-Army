@@ -695,6 +695,7 @@ def check_hygiene
   DtHygiene.check_h6_sync(method(:err))
   DtHygiene.check_hooks_paths(method(:err))
   DtHygiene.check_tracked_local(method(:err))
+  DtHygiene.check_ps1_ascii(method(:err))
   status = Open3.capture2("ruby", File.join(ROOT, "scripts/dt-guardrails.rb"), "status")[0].strip
   say "  OK  #{status}" unless QUIET
 rescue StandardError => e

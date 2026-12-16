@@ -5,7 +5,7 @@ type: guide
 status: canonical
 owner: dt-platform
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-16
 tags:
   - setup
   - toolchain
@@ -108,7 +108,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dt-install.ps1 -Check
 
 En macOS el PATH nuevo se anota en `~/.zprofile` (o `~/.bash_profile` si la shell es bash), con la marca `El DT toolchain`. Hace falta una terminal nueva para heredarlo.
 
-En Windows, si el instalador de Python no crea `python3`, el script escribe `python3.cmd` en `%LOCALAPPDATA%\ElDT\bin`. Los scripts `./scripts/*.sh` se corren en Git Bash. El instalador imprime la ruta de `bash.exe` que encontró (Git for Windows o PortableGit).
+En Windows, si el instalador de Python no crea `python3`, el script escribe `python3.cmd` en `%LOCALAPPDATA%\ElDT\bin`. `-Check` no crea ese atajo. Los scripts `./scripts/*.sh` se corren en Git Bash. El instalador imprime la ruta de `bash.exe` que encontró (Git for Windows o PortableGit).
 
 ## Validación
 
@@ -133,6 +133,8 @@ Con `--atelier`, además: `test -x tools/atelier/node_modules/.bin/impeccable`.
 | `atelier-detect` pide `npm install` | Correr el instalador con `--atelier` o `-Atelier` |
 | `gh auth status` sin sesión | Esperado. `gh auth login` cuando haga falta publicar |
 | Quedó una herramienta en FALTA | Volver a correr el script. El mensaje dice qué caminos ya probó |
+| `-Check` dice que `python3` no responde y `py -3` sí | El `python3` de Windows suele ser el alias de la Microsoft Store. Correr el mismo script sin `-Check` para crear el atajo hacia `py -3`, o apagar el alias en Configuración, Aplicaciones, Configuración avanzada de aplicaciones, Alias de ejecución de aplicaciones |
+| PowerShell 5.1 no lee `dt-install.ps1` | El script tiene que ser ASCII. Un carácter fuera de ASCII dentro de un string se lee como comillas y el archivo no parsea |
 
 ## Referencias
 

@@ -1,8 +1,10 @@
-# dt-install — toolchain de El DT en Windows.
+# dt-install - toolchain de El DT en Windows.
 # Idempotente. Si un camino falla, prueba el siguiente y sigue con el resto.
+# ASCII puro: Windows PowerShell 5.1 lee UTF-8 sin BOM como ANSI (cp1252).
+# Un byte alto dentro de un string (por ejemplo la raya) cierra el texto y el script no parsea.
 #
 # Base (sin flags): git, Ruby, GitHub CLI, Node.js LTS, Python 3.
-#   Por herramienta: lo que ya esté en PATH → winget → descarga directa.
+#   Por herramienta: lo que ya este en PATH, despues winget, despues descarga directa.
 #   git sin winget: PortableGit en %LOCALAPPDATA%\ElDT (incluye Git Bash).
 # Opcional, no entra en el perfil base:
 #   -Atelier   npm ci en tools/atelier (impeccable)
@@ -73,7 +75,7 @@ function Write-Miss($Message) {
     $script:Missing = $true
 }
 function Write-StepFailed($Message) {
-    Write-Host "    (fallo: $Message — sigo con el camino siguiente)"
+    Write-Host "    (fallo: $Message - sigo con el camino siguiente)"
 }
 
 function Refresh-SessionPath {
@@ -110,6 +112,18 @@ function Test-Tool($Name) {
     if (-not (Test-Command $Name)) { return $false }
     & $Name --version 1>$null 2>$null
     return ($LASTEXITCODE -eq 0)
+}
+
+function Test-Py3Launcher {
+    if (-not (Test-Command "py")) { return $false }
+    & py -3 --version 1>$null 2>$null
+    return ($LASTEXITCODE -eq 0)
+}
+
+function Test-StoreAlias($Name) {
+    $cmd = Get-Command $Name -ErrorAction SilentlyContinue
+    if (-not $cmd -or -not $cmd.Source) { return $false }
+    return ($cmd.Source -like "*\WindowsApps\*")
 }
 
 function Test-RubyYaml {
@@ -407,13 +421,27 @@ function Install-Python {
         Write-Ok "python3"
         return
     }
-    if ((Test-Command "py") -and -not $Check) {
+    $pyOk = Test-Py3Launcher
+    $storeStub = Test-StoreAlias "python3"
+    if ($pyOk -and -not $Check) {
         if (Ensure-Python3Shim $null) {
             Write-Ok "python3 (shim hacia py -3)"
             return
         }
     }
     if ($Check) {
+        if ($pyOk -and $storeStub) {
+            Write-Miss "python3 no responde (atajo de la Store). py -3 si. Corre sin -Check para crear el atajo, o apaga el alias: Configuracion, Aplicaciones, Configuracion avanzada de aplicaciones, Alias de ejecucion de aplicaciones."
+            return
+        }
+        if ($pyOk) {
+            Write-Miss "python3 no responde. py -3 si. Corre sin -Check para crear el atajo."
+            return
+        }
+        if ($storeStub) {
+            Write-Miss "python3 apunta al alias de la Microsoft Store y no ejecuta Python. Apaga ese alias: Configuracion, Aplicaciones, Configuracion avanzada de aplicaciones, Alias de ejecucion de aplicaciones."
+            return
+        }
         Write-Miss "python3 (caminos: PATH, py -3, winget, tarball oficial de Python 3.12)"
         return
     }
@@ -424,7 +452,7 @@ function Install-Python {
         Write-Ok "python3 (winget)"
         return
     }
-    if ((Test-Command "py") -and (Ensure-Python3Shim $null)) {
+    if ((Test-Py3Launcher) -and (Ensure-Python3Shim $null)) {
         Write-Ok "python3 (shim hacia py -3)"
         return
     }
