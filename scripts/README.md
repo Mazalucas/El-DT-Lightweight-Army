@@ -11,7 +11,7 @@
 | [test-dt-brief.sh](test-dt-brief.sh) | Tests: `missing-uso`, `set-uso` y brief local en checkout oficial (repo temporal) |
 | [dt-oficial.sh](dt-oficial.sh) | `/oficial` — marcar, apagar o inspeccionar el checkout que publica al DT (`activate`, `off`, `install-hook`) |
 | [sync-ide.sh](sync-ide.sh) | **Emisor único multi-IDE**: recorre `vitals/config/ide-targets.yaml` y emite reglas, skills, commands (Claude) y punteros (CLAUDE.md, Copilot, …) desde fuentes canónicas |
-| [sync-catalog.rb](sync-catalog.rb) | Deriva `docs/99_meta/catalog.yaml` del frontmatter; `--next <DOMINIO>` da el próximo ID libre |
+| [sync-catalog.rb](sync-catalog.rb) | Deriva `docs/99_meta/catalog.yaml` del frontmatter. `--check` ignora la fecha `updated` (hay drift solo si cambia el listado). `--next <DOMINIO>` da el próximo ID libre |
 | [sync-commands-from-meta.sh](sync-commands-from-meta.sh) | YAML → `.cursor/commands/` + `.agents/workflows/` |
 | [sync-skills-parity.sh](sync-skills-parity.sh) | Solo `.agents/skills/`. Para todos los IDE usá `sync-ide.sh` o `/skills` |
 | [audit-skills.rb](audit-skills.rb) | Contrato de skills (frontmatter y commands) |

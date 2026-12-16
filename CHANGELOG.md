@@ -7,6 +7,14 @@ Cada `/guardar` que bumpéa agrega una entrada acá y publica la misma nota en [
 Las notas salen del tag y del commit de esa versión. No hay releases inventados para números que no se taguearon.
 
 
+## [2.2.2](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.2.2) - 2026-12-17
+
+Patch. El doctor deja de fallar el catálogo de documentos solo porque la fecha `updated` es de ayer.
+
+- **Catálogo:** `ruby scripts/sync-catalog.rb --check` compara el listado de docs y deja afuera la línea `updated`. Un día nuevo ya no es drift.
+- **Regenerar:** si el listado no cambió, el script no reescribe `docs/99_meta/catalog.yaml`. Si cambió, escribe el archivo y pone la fecha de hoy.
+- **Sello faltante:** un catálogo sin la línea `updated` sigue siendo drift.
+
 ## [2.2.1](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases/tag/v2.2.1) - 2026-12-16
 
 Patch. En Windows PowerShell 5.1 el instalador se puede leer, y `-Check` explica cuando `python3` es el alias de la Microsoft Store.

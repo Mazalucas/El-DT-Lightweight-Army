@@ -3,7 +3,7 @@
 # El DT — Director de proyecto con IA
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-**v2.2.1**
+**v2.2.2**
 
 Novedades de cada release: [CHANGELOG.md](CHANGELOG.md) · [GitHub Releases](https://github.com/Mazalucas/El-DT-Lightweight-Army/releases)
 
@@ -26,7 +26,7 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ## Índice
 
-- [Qué trae v2.2.1](#que-trae)
+- [Qué trae v2.2.2](#que-trae)
 - [Novedades de cada release](CHANGELOG.md)
 - [Empezá acá](#empezá-acá)
 - [Ritual del día](#ritual-del-día)
@@ -38,15 +38,14 @@ Todo desde el chat de tu editor (**Cursor**, **Antigravity**, **Claude Code** y 
 
 ---
 
-## Qué trae v2.2.1 {#que-trae}
+## Qué trae v2.2.2 {#que-trae}
 
-En Windows, el instalador corre en PowerShell 5.1 y `-Check` dice qué pasa cuando `python3` es el alias de la Microsoft Store. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
+El doctor ya no marca el catálogo de docs como desactualizado solo porque cambió el día. El historial completo está en [CHANGELOG.md](CHANGELOG.md).
 
 | Tema | Qué cambia |
 |------|------------|
-| **Instalador** | `dt-install.ps1` es ASCII. Una raya dentro de un string ya no impide que PowerShell lea el archivo. |
-| **`-Check`** | Si `py -3` responde, el mensaje pide correr el script sin `-Check` para crear el atajo, o apagar el alias de la Store. |
-| **Doctor** | Avisa si un `.ps1` versionado vuelve a tener un carácter no ASCII. |
+| **Catálogo** | `sync-catalog.rb --check` compara el listado. La fecha `updated` no cuenta como drift. |
+| **Fecha** | Regenerar con el mismo listado no toca el archivo. La fecha avanza solo si cambian los documentos. |
 
 ---
 

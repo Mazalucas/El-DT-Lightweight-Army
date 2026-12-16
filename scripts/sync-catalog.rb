@@ -5,9 +5,12 @@
 # El catálogo es un ARTEFACTO: no se edita a mano.
 #
 # Uso:
-#   ruby scripts/sync-catalog.rb            # regenera catalog.yaml
-#   ruby scripts/sync-catalog.rb --check    # falla (exit 1) si hay drift
+#   ruby scripts/sync-catalog.rb            # regenera catalog.yaml si cambió el listado
+#   ruby scripts/sync-catalog.rb --check    # falla (exit 1) si hay drift de contenido
 #   ruby scripts/sync-catalog.rb --next OV  # imprime el próximo DOC-OV-NNN libre
+#
+# `updated` es la fecha en que cambió el listado. No entra en el chequeo:
+# un día nuevo no es drift.
 
 require_relative "lib/force_utf8"
 require "yaml"
@@ -54,12 +57,18 @@ def collect_docs
   docs.sort_by { |d| d["id"] }
 end
 
-def render(docs)
+UPDATED_LINE = /^updated: "([^"]*)"\n/
+
+def content_without_updated(text)
+  text.sub(UPDATED_LINE, "")
+end
+
+def render(docs, updated:)
   out = +"# Catálogo de documentos (ARTEFACTO derivado — no editar a mano)\n"
   out << "# Generado por scripts/sync-catalog.rb desde el frontmatter de docs/**/*.md\n"
   out << "# Convención id: DOC-<DOMINIO>-<NNN> — ver id-registry.md\n\n"
   out << "version: 1\n"
-  out << "updated: \"#{Date.today.iso8601}\"\n"
+  out << "updated: \"#{updated}\"\n"
   out << "documents:\n"
   docs.each do |d|
     out << "  - id: #{d['id']}\n"
@@ -98,11 +107,14 @@ unless dups.empty?
   exit 2
 end
 
-expected = render(docs)
 check_only = ARGV.include?("--check")
-
 current = File.exist?(CATALOG) ? File.read(CATALOG) : ""
-if current == expected
+# La fecha es un sello, no contenido: el mismo listado con otro día sigue en sync.
+# Sin la línea `updated`, el archivo está incompleto y sí es drift.
+same_list = current.match?(UPDATED_LINE) &&
+            content_without_updated(current) == content_without_updated(render(docs, updated: ""))
+
+if same_list
   puts "catalog: OK (#{docs.size} docs)"
   exit 0
 end
@@ -112,5 +124,5 @@ if check_only
   exit 1
 end
 
-File.write(CATALOG, expected)
+File.write(CATALOG, render(docs, updated: Date.today.iso8601))
 puts "catalog: regenerado (#{docs.size} docs) → #{CATALOG.sub(ROOT + File::SEPARATOR, '')}"
