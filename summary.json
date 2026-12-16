@@ -3,12 +3,12 @@
   "updated_at": "2026-12-16",
   "note": "count suma los días archivados. uniques no se suman: son por día, en series/*.json.",
   "clones": {
-    "count": 1107,
-    "days": 95
+    "count": 1169,
+    "days": 97
   },
   "views": {
-    "count": 114,
-    "days": 95
+    "count": 115,
+    "days": 97
   },
   "latest": {
     "stars": 5,
